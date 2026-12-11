@@ -49,3 +49,7 @@ PlaybackMixerElem and sets Headset Volume 0,0. (User report: "peaks then goes do
   speakers. Fallback idea: register the card without the amps so the headphones work.
 - Caution: a second i2cdetect on bus 4 after a /dev/mem poke hung in the kernel. LK panics on `fastboot boot`, which
   falls back to Android slot a; recover with Settings > Run script > 10-reboot-to-linux-once.sh.
+- **Fixed (kernel #16, 2186f815):** i2c7 at 100 kHz instead of 400 kHz. Both amps bound, card rp4pro is back, and a
+  pw-play test tone plays from both speakers. Root cause: mainline I2C timing at 400 kHz is marginal on this SoC (same
+  as the touch bus i2c0). The battery was not the cause: Android showed 99%. Our rp4pro-adc-battery estimate reads far
+  too low (2% at 3.61 V under load), which is a separate thing to fix.
