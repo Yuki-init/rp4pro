@@ -56,3 +56,12 @@ Hyprland/waybar/fuzzel setup. Handheld mode (gamescope + ES-DE) is unchanged.
 ## Debug helper
 build/tools/as-alarm (on the device in /root/as-alarm) runs a command as alarm inside the live Hyprland session:
 `/root/as-alarm "omarchy restart shell"`, `/root/as-alarm "grim -o DSI-1 /tmp/s.png"`.
+
+## Built-in panel off while a USB-C monitor is connected
+- build/rootfs-m2a/usr/local/bin/rp4-panel-auto, started from hypr/autostart.lua, listens on Hyprland's socket2.
+- On monitoradded/monitorremoved:
+  - If a DP-* monitor is active: `omarchy-hyprland-monitor-internal off`. This is Omarchy's own toggle: the
+    internal-monitor-disable flag, a reload and a notification.
+  - Otherwise: `omarchy-hyprland-monitor-internal recover`.
+- Omarchy only does this itself on a laptop with the lid shut. It already treats DSI-1 as internal.
+- micro-HDMI mirrors DSI-1 in hardware, so the panel stays on there.
