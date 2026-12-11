@@ -63,8 +63,11 @@ EmitRouter=no
 EmitDNS=no
 F
 
-# --- logins: USB serial (ttyGS0), screen (tty1, default), ssh over USB network
-chroot $R systemctl enable serial-getty@ttyGS0.service systemd-networkd.service sshd.service 2>&1 | tail -1
+# --- logins: screen (tty1, default), ssh over USB network / Wi-Fi.
+# No serial-getty@ttyGS0: with a USB-C dock/monitor the port is host, the gadget has no host, agetty blocks
+# writing its prompt to ttyGS0 while holding the /dev/console flock, and PID 1 (which needs that lock to
+# start/stop tty sessions) hangs until the cable is pulled (notes/m3-usbc-dp.md).
+chroot $R systemctl enable systemd-networkd.service sshd.service 2>&1 | tail -1
 chroot $R systemctl mask serial-getty@ttyS0.service 2>&1 | tail -1
 
 # --- ssh keys for alarm and root: every build/ssh/*.pub (laptop key + old Windows-PC project key)

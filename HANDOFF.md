@@ -125,5 +125,7 @@ rp4build/out/boot-linux-m3.img (sha 014989c7…): m2 + iwd crypto (AF_ALG skciph
 Wi-Fi now on iwd (impala), pacman sandbox back on. USB-C DP work in progress: notes/m3-usbc-dp.md.
 Update: boot_b = boot-linux-m3.img bfc02679 (m3 + USB-C fixes; previous m3 kept as boot-linux-m3-orig.img
 014989c7, old modules on the device in /root/modules-m3-orig). Type-C stack loads at boot. USB-C dock: host
-mode (hub, Ethernet, card reader, keyboard) and full-screen DP video at 1080p WORK. Still open: direct USB-C
-monitor (no signal at 1440p), auto docked mode for USB-C DP (rp4-hdmi only watches micro-HDMI), the hang.
+mode (hub, Ethernet, card reader, keyboard) and full-screen DP video at 1080p WORK. Auto docked mode now also
+follows USB-C DP (rp4-usbc.service = `rp4-hdmi usbc`, DRM uevents on DP-1). The "userspace hang" was
+agetty on ttyGS0 holding the /dev/console flock (fixed: getty disabled), see notes/m3-usbc-dp.md.
+Still open: direct USB-C monitor (no signal at 1440p), PD charging/passthrough.

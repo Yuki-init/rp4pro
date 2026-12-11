@@ -38,7 +38,23 @@
 - After stopping gamescope with DP live: HPD storm (connect/disconnect loop, EDID NULL, DP island power cycling,
   TCPC fault alerts > 120), `mtk_rdma_cal_golden_setting invalid vrefresh 0`, `release_fence no session for CRTC1`.
 
-## Userspace hang on `systemctl stop rp4-handheld` (3 times)
+## Userspace hang: SOLVED (2026-12-11)
+- Cause: serial-getty@ttyGS0 (USB gadget serial console). util-linux 2.42 agetty holds a BSD flock on
+  /dev/console while it writes its prompt to ttyGS0. With a USB-C dock/monitor the port is HOST, the gadget
+  has no host, the write blocks forever in n_tty_write (wait_woken). PID 1 (systemd 262) takes the same
+  /dev/console flock when it starts/stops a tty session (rp4-handheld/rp4-desktop on tty1) and sleeps in
+  flock() (state S, no D-state anywhere); logind and every new ssh session then wait on PID 1. Pulling the
+  cable tears down the gadget, the write fails, the lock drops, everything continues (no reboot needed).
+- Captured with /root/hangwatch.sh (watch only): /proc/locks showed `FLOCK WRITE <agetty pid> 00:09:15`
+  (devtmpfs inode 15 = /dev/console) with `-> FLOCK WRITE 1 00:09:15` waiting.
+- Explains every earlier hang (all with a monitor attached = no USB host, including the two without Type-C
+  drivers) and why it never happened on the laptop.
+- Fix: serial-getty@ttyGS0 disabled on the device and no longer enabled by the rootfs scripts.
+  Logins: tty1, ssh over USB network or Wi-Fi.
+- Verified: dock plug -> rp4-usbc -> handheld stopped, Hyprland started (DSI-1 1334x750 + DP-1 1920x1080
+  extended), no hang.
+
+## (history) Userspace hang on `systemctl stop rp4-handheld` (3 times)
 - Symptom: systemd stops answering within ~9 s (logind "Failed to start session scope: Connection timed out"),
   ssh sessions never start, ping fine, kernel log silent, NO D-state tasks (sysrq w empty, /proc/*/stat no D).
 - All 3 hangs had the USB-C monitor plugged in (once with the DP modules loaded, twice without any Type-C driver).
