@@ -97,7 +97,21 @@ kexec_next() {
   set -- -l "/newroot$KERNEL"
   [ -n "$INITRD" ] && set -- "$@" --initrd="/newroot$INITRD"
   if [ -n "$CMDLINE" ]; then set -- "$@" --command-line="$CMDLINE"; else set -- "$@" --reuse-cmdline; fi
-  if [ -n "$DTB" ]; then set -- -c "$@" --dtb="/newroot$DTB"; else set -- -s "$@"; fi
+  # The next kernel reads LK's chip calibration from /chosen/atag,devinfo of the tree it is
+  # handed (LVTS sensors, and so the fan, fail without it).  Our tree only has it in the live
+  # /proc/device-tree (setup_arch restores it there), not in /sys/firmware/fdt that kexec-tools
+  # would use, so always pass an explicit DTB with it copied in.
+  NDTB=/run/kexec.dtb
+  if [ -n "$DTB" ]; then cp "/newroot$DTB" $NDTB; else cp /sys/firmware/fdt $NDTB; fi || { say "kexec: no DTB"; return 0; }
+  DI=/proc/device-tree/chosen/atag,devinfo
+  if [ -f $DI ]; then
+    fdtput -t bx $NDTB /chosen atag,devinfo $(od -An -tx1 -v $DI) || { say "kexec: fdtput failed"; return 0; }
+  else
+    say "kexec: no atag,devinfo to pass on (thermal sensors will fail)"
+  fi
+  # -c: the kexec_load syscall.  kexec-tools otherwise tries kexec_file_load first, which on
+  # arm64 builds the next tree from the running kernel's and silently ignores --dtb.
+  set -- -c "$@" --dtb=$NDTB
   say "kexec: loading $KERNEL (kexec $*)"
   kexec "$@" >> $LOG 2>&1 || { say "kexec: load failed"; return 0; }
   echo "$(cat /proc/sys/kernel/random/boot_id) $KERNEL" > $KX/pending

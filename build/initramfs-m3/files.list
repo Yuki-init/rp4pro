@@ -20,6 +20,8 @@ file /lib/ld-linux-aarch64.so.1 /usr/lib/ld-linux-aarch64.so.1 0755 0 0
 file /usr/lib/libc.so.6 /usr/lib/libc.so.6 0755 0 0
 file /usr/lib/libz.so.1 /usr/lib/libz.so.1 0755 0 0
 file /usr/lib/libzstd.so.1 /usr/lib/libzstd.so.1 0755 0 0
+file /usr/bin/fdtput /usr/bin/fdtput 0755 0 0
+file /usr/lib/libfdt.so.1 /usr/lib/libfdt.so.1 0755 0 0
 file /bin/busybox /root/rp4/out/busybox 0755 0 0
 slink /bin/sh busybox 0777 0 0
 file /init /root/rp4/initramfs-m3/init 0755 0 0

@@ -82,8 +82,14 @@ build/tools/as-alarm (on the device in /root/as-alarm) runs a command as alarm i
   RP4BOOT/rp4-kexec/arm, config /boot/rp4-kexec.conf (KERNEL, optional INITRD, DTB, CMDLINE). It writes
   rp4-kexec/pending before the jump. Whatever boots next and finds it boots normally (last-pending, last-reached),
   so a bad kernel costs at most one long-press. Without the arm file nothing changes.
-- kexec binary and libs come from the build container's kexec-tools (files.list).
-- Works (kernel #19, ff64f3d0, kexec into a copy of itself): screen, sound, Wi-Fi, BT, GPU, 8 CPUs.
+- kexec binary and libs come from the build container's kexec-tools (files.list), plus fdtput/libfdt from dtc.
+- The next kernel must get LK's /chosen/atag,devinfo (chip calibration). Without it the LVTS sensors fail
+  (-ENODATA), only board-thermal registers, and pwm-fan runs at full ("full until a thermal zone binds"). Our
+  kernel has it only in the live tree, not /sys/firmware/fdt. So the loader copies /sys/firmware/fdt (or the
+  config's DTB), adds atag,devinfo from /proc/device-tree with fdtput and passes it with `kexec -c --dtb`.
+  -c is required: kexec-tools otherwise tries kexec_file_load first, which on arm64 ignores --dtb.
+- Works (kernel #22, 2290ce43, kexec into a copy of itself): screen, sound, Wi-Fi, BT, GPU, 8 CPUs, all 18
+  thermal zones, fan at its normal speed.
 - Two kernel fixes were needed (kernel fork rp4-m4u):
   - mtk_drm_shutdown leaves the display running when kexec_in_progress: the driver can only adopt a running pipe.
     A clean shutdown gave a black screen and CMDQ timeouts.

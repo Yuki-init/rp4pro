@@ -11,7 +11,7 @@ sed -i -e "s#/root/rp4/out/busybox#$W/out/busybox#" -e "s#/root/rp4/initramfs-$S
 chmod 755 "$I/init"
 [ -x "$W/out/busybox" ] || { echo "build busybox first (30-build-busybox.sh)"; exit 1; }
 # kexec in the initramfs (the SD-kernel loader): binary + libs come from the container
-[ -x /usr/bin/kexec ] || pacman -S --noconfirm --needed kexec-tools || { echo "need kexec-tools"; exit 1; }
+[ -x /usr/bin/kexec ] && [ -x /usr/bin/fdtput ] || pacman -S --noconfirm --needed kexec-tools dtc || { echo "need kexec-tools and dtc"; exit 1; }
 
 MK="make -C $K O=$O ARCH=arm64 LLVM=1 -j$(nproc)"
 $MK -s rp4pro_defconfig >/dev/null
