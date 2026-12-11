@@ -108,3 +108,16 @@ build/tools/as-alarm (on the device in /root/as-alarm) runs a command as alarm i
 - Testing an unconfirmed boot: `systemctl disable rp4-kexec-confirm` (mask fails: the unit file is in /etc).
 - The target kernel must keep the display/GCE assumptions above (it adopts the loader's running display) and the
   UFS blacklist/RO lock.
+
+## Emulators and test games (2026-12-11)
+- Cores added (pacman): beetle-psx(-hw), duckstation, ppsspp (omarchy repo), dolphin, mame, fbneo-git (omarchy repo),
+  scummvm, beetle-pce, yabause; plus standalone stella (no ARM libretro-stella). 21 cores in /usr/lib/libretro.
+- ES-DE alternative emulators (gamelists/<sys>/gamelist.xml): atari2600 -> Stella (Standalone), saturn -> Yabause
+  (Beetle Saturn is not packaged for ARM).
+- BIOS from the owner's library -> ~/.config/retroarch/system (PS1 scph55xx, Saturn, Mega CD, syscard3, neogeo.zip,
+  dc/, gba_bios, dolphin-emu/, PPSSPP/). Proprietary: never commit.
+- ES-DE "Emulators" system: ROMs/emulators/{RetroArch,Stella}.sh (overlay rootfs-omarchy-alarm) to open the
+  emulators' own settings.
+- 43 cartridge games copied for testing (owner's library, never commit).
+- USB NCM link stalls on bulk transfers (rsync stopped dead at 74 MB twice); Wi-Fi copies fine. Small ssh traffic over
+  USB works. Not investigated yet.
