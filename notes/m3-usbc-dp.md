@@ -1,5 +1,18 @@
 # USB-C DisplayPort (2026-12-11, in progress)
 
+## Direct USB-C monitor WORKS at 2560x1440@60 (2026-12-11, kernel 133eda7c, boot_b)
+Fixes in mtk_dp.c / mtk_dp_intf.c (kernel fork rp4-m4u):
+- connector status = USB-C HPD (not dp_ready): status dropped during each modeset's retraining -> compositor
+  disabled DP-1 -> endless flapping.
+- "connected" reported only with an EDID; last good EDID cached while HPD high and served by get_modes during
+  retraining (Hyprland had kept the 640x480 fallback).
+- CRTC disable with sink plugged in only mutes video: the vendor SW HPD disconnect raced the next enable
+  (DPTX powered off under an active CRTC: blank screen).
+- DP_INTF TVDPLL table had no entry for 2560x1440/2560x1600 (ran at ~83 MHz, sink "in sync" but blank):
+  mt6983 values (D8, 0x821293B1 = 241.5 MHz; 0x8214A762 = 268.5 MHz). Measured "calc pixel clock = 241 MHz".
+- Retroid's spec says USB-C output 1080p; the SoC table has 4K30 (297 MHz), so 1440p60 is within the clock range.
+- Images: boot-linux-m3.img 133eda7c (current); older steps kept as boot-linux-m3-{147dc3ec,7b543f72,a121baa7}.img.
+
 ## First picture: USB-C hub/dock (HDMI) (2026-12-11 evening)
 - Dock: PD partner (peripheral), DP alt mode SVID ff01, VDO 0x0c05 (pins C and D), reports
   "multi-function preferred". RP4 is host + VBUS source. Hub (5 ports), card reader (sda/sdb), RTL8153

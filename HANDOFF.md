@@ -128,4 +128,4 @@ Update: boot_b = boot-linux-m3.img bfc02679 (m3 + USB-C fixes; previous m3 kept 
 mode (hub, Ethernet, card reader, keyboard) and full-screen DP video at 1080p WORK. Auto docked mode now also
 follows USB-C DP (rp4-usbc.service = `rp4-hdmi usbc`, DRM uevents on DP-1). The "userspace hang" was
 agetty on ttyGS0 holding the /dev/console flock (fixed: getty disabled), see notes/m3-usbc-dp.md.
-Still open: direct USB-C monitor (no signal at 1440p), PD charging/passthrough.
+Direct USB-C monitor works at 2560x1440@60 (boot_b = 133eda7c). Still open: PD charging/passthrough.
