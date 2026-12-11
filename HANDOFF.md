@@ -1,8 +1,58 @@
-# RP4 Pro Linux: handoff (2026-12-11)
+# RP4 Pro Linux: handoff (updated 2026-12-11, end of day)
 
 Project: mainline Linux + Arch Linux ARM on a Retroid Pocket 4 Pro (MT6893 / Dimensity 1100). Two modes planned:
 handheld = gamescope + console-style frontend; docked = Hyprland/Omarchy desktop. USB-C video and micro HDMI
 output are priorities. Full plan: `OMARCHY-RP4PRO-PLAN.md`. Discord write-up: `WRITEUP-omarchy-discord.md`.
+
+## Start here: state at the end of 2026-12-11
+**Running:** boot_b = kernel build #23 (`rp4build/out/boot-linux-m3-9a87bf83.img`; each build is also kept as
+`boot-linux-m3-<sha8>.img`). Kernel source: `rp4build/linux`, branch `rp4-m4u`, pushed to the fork
+(Yuki-init/rp4pro-linux) at 99f4cb1c5. Project repo (Yuki-init/rp4pro, main) is pushed and clean.
+Handheld mode (gamescope + ES-DE) is the default; switch with ES-DE Tools > Desktop Mode, or the Omarchy app
+launcher > Handheld Mode (ES-DE).
+
+**Reaching the device:** `ssh root@10.55.0.1` (USB) or `root@192.168.1.204` (Wi-Fi). `/root/as-alarm "<cmd>"` runs
+a command in the live Hyprland session.
+
+**Fixed today:**
+- Sound: speaker-amp bus i2c7 at 100 kHz (it NACKed at 400 kHz). Speaker gain is unchanged: Headset Volume pinned
+  at -10 dB, ADDA 8000, software volume. A mic sweep showed the top ~15% of the slider limits and distorts; the owner
+  is fine with it.
+- Battery: not low (Android showed 99%); our Linux estimate is wrong.
+- Kexec chainload toward linux-omarchy works: notes/omarchy.md "Kexec chainload". Loader in the boot_b initramfs,
+  automatic with confirm-or-fallback, `rp4-kexec status|enable|disable`. Kernel fixes: display kept running and
+  GCE threads stopped across kexec; /chosen/rp4,kexec-id carried over. The loader passes LK's atag,devinfo in an
+  explicit DTB with `kexec -c` (without it the thermal sensors fail and the fan runs at full).
+  Currently DISABLED (its only target is a copy of the same kernel).
+- Emulators: 21 RetroArch cores + standalone Stella, BIOS files, 43 test cartridge games, and an ES-DE "Emulators"
+  system (RetroArch/Stella settings). Disc games not copied yet. Notes: notes/omarchy.md "Emulators".
+
+**Open:**
+- Linux battery estimate far too low (rp4pro-adc-battery: 2% at 3.61 V under load).
+- USB NCM link stalls on bulk transfers (rsync stops at ~74 MB); copy large files over Wi-Fi. Once, a kexec boot
+  had no USB carrier until the gadget UDC was re-bound.
+- Backlight off with a monitor attached (kernel fix flashed in #15) still to be confirmed by the owner.
+- PD charging/passthrough (USB-C) not done.
+- A full-system `systemctl kexec` (Wi-Fi/GPU/audio up) hung hard before the display/GCE fixes; not retested.
+
+**Next:**
+1. Package `linux-omarchy-rp4pro`: our tree moved onto Omarchy's 7.3.6 with its aarch64 patches and
+   config.aarch64 plus an RP4 fragment (model: linux-omarchy-cix in omacom/omarchy-pkgs). Install to the SD card's
+   /boot with an initramfs. Keep the display/GCE kexec fixes, the rp4,kexec-id carry-over and the UFS blacklist and
+   RO lock. Then point /boot/rp4-kexec.conf at it (KERNEL, INITRD, DTB, CMDLINE with the UFS blacklist) and run
+   `rp4-kexec enable`.
+2. Fix the battery estimate.
+3. Look into the USB NCM stall.
+
+**Rules that bit us (read "Device facts and gotchas" too):**
+- Never `fastboot boot`: LK panics and falls back to Android. Recover with Android Settings > Run script >
+  10-reboot-to-linux-once.sh, then flash boot_b and `fastboot set_active b`.
+- Flashing boot_b needs the owner's OK each time.
+- Don't force a reboot (sysrq b): it can fall back to Android. A panic reboot (panic=10) and a power long-press have
+  both come back to Linux today.
+- `pkill -f` patterns can kill your own ssh session; kill by PID.
+- The ES-DE/ROM/BIOS content is the owner's: never commit it. Same for device-backup/, the private ssh key and
+  proprietary firmware.
 
 ## Where things are on this laptop (moved 2026-12-11 to ~/Projects/RP4Linux/; scripts updated)
 - `~/Projects/RP4Linux/rp4pro/` this project: plan, docs, `build/` scripts, `device-backup/` (full partition dump, SHA256SUMS verified;
