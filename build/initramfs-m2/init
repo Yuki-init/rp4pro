@@ -1,0 +1,82 @@
+#!/bin/sh
+# RP4 Pro milestone-1 init:
+#  1. USB gadget over configfs: ACM serial (ttyGS0) + NCM network (usb0), stays up after switch_root.
+#  2. Find the GPT partition named "rp4root" (the spare microSD), mount it, switch_root to systemd.
+#  3. On any failure, or if RP4BOOT holds a file named rp4-rescue: rescue shell on ttyGS0 and tty1.
+# Never touches UFS (internal storage).
+/bin/busybox --install -s
+export PATH=/bin:/sbin:/usr/bin:/usr/sbin
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev
+mkdir -p /dev/pts /run /tmp /newroot /mnt/boot
+mount -t devpts devpts /dev/pts
+mount -t tmpfs tmpfs /run
+mount -t configfs configfs /sys/kernel/config
+
+LOG=/run/rp4-initramfs.log
+say() { echo "[rp4-m2] $*" | tee -a $LOG > /dev/kmsg; echo "[rp4-m2] $*" > /dev/tty0 2>/dev/null; }
+say "initramfs started, kernel $(uname -r)"
+
+# ---- USB gadget (configfs)
+gadget() {
+  G=/sys/kernel/config/usb_gadget/rp4
+  [ -d $G ] && return 0
+  mkdir -p $G || return 1
+  echo 0x1d6b > $G/idVendor          # Linux Foundation
+  echo 0x0104 > $G/idProduct         # Multifunction Composite Gadget
+  echo 0x0100 > $G/bcdDevice
+  echo 0x0200 > $G/bcdUSB
+  echo 0xEF > $G/bDeviceClass; echo 0x02 > $G/bDeviceSubClass; echo 0x01 > $G/bDeviceProtocol  # IAD
+  mkdir -p $G/strings/0x409
+  echo "rp4pro-linux" > $G/strings/0x409/serialnumber
+  echo "Retroid" > $G/strings/0x409/manufacturer
+  echo "RP4 Pro Linux" > $G/strings/0x409/product
+  mkdir -p $G/functions/acm.usb0 $G/functions/ncm.usb0
+  echo 02:52:50:34:00:01 > $G/functions/ncm.usb0/dev_addr
+  echo 02:52:50:34:00:02 > $G/functions/ncm.usb0/host_addr
+  mkdir -p $G/configs/c.1/strings/0x409
+  echo "ACM + NCM" > $G/configs/c.1/strings/0x409/configuration
+  echo 500 > $G/configs/c.1/MaxPower
+  ln -s $G/functions/acm.usb0 $G/configs/c.1/
+  ln -s $G/functions/ncm.usb0 $G/configs/c.1/
+  for i in $(seq 1 20); do U=$(ls /sys/class/udc 2>/dev/null | head -1); [ -n "$U" ] && break; sleep 0.5; done
+  [ -n "$U" ] || return 2
+  echo "$U" > $G/UDC
+}
+if gadget; then say "USB gadget up on $(cat /sys/kernel/config/usb_gadget/rp4/UDC): ttyGS0 + usb0"; else say "USB gadget setup failed ($?)"; fi
+
+rescue() {
+  say "RESCUE: $*"
+  say "shell on USB serial (ttyGS0) and on screen (tty1). Reboot: echo b > /proc/sysrq-trigger"
+  [ -d /mnt/boot/rp4-logs ] && { dmesg > /mnt/boot/rp4-logs/rescue-dmesg.txt; cp $LOG /mnt/boot/rp4-logs/; sync; }
+  ( while true; do setsid cttyhack sh -l </dev/ttyGS0 >/dev/ttyGS0 2>&1; sleep 1; done ) &
+  while true; do setsid cttyhack sh -l </dev/tty1 >/dev/tty1 2>&1; sleep 1; done
+}
+
+# ---- find partitions by GPT name (PARTNAME in the block uevent)
+findpart() { for u in /sys/class/block/*/uevent; do grep -qx "PARTNAME=$1" "$u" && { grep '^DEVNAME=' "$u" | cut -d= -f2; return 0; }; done; return 1; }
+ROOT=""; BOOT=""
+for i in $(seq 1 40); do ROOT=$(findpart rp4root); BOOT=$(findpart RP4BOOT); [ -n "$ROOT" ] && break; findfs LABEL=rp4root >/dev/null 2>&1 && break; sleep 0.5; done
+# Windows cannot set GPT names: fall back to filesystem labels (findfs), then to p1 next to the root
+[ -z "$ROOT" ] && ROOT=$(findfs LABEL=rp4root 2>/dev/null | sed 's#^/dev/##')
+[ -z "$BOOT" ] && BOOT=$(findfs LABEL=RP4BOOT 2>/dev/null | sed 's#^/dev/##')
+[ -z "$BOOT" ] && [ -n "$ROOT" ] && BOOT=$(echo "$ROOT" | sed 's/p[0-9]*$/p1/')
+say "rp4root=${ROOT:-none} RP4BOOT=${BOOT:-none}"
+
+if [ -n "$BOOT" ] && mount -t vfat -o rw,noatime /dev/$BOOT /mnt/boot 2>/dev/null; then
+  mkdir -p /mnt/boot/rp4-logs
+  [ -f /mnt/boot/rp4-rescue ] && rescue "rp4-rescue file found on RP4BOOT"
+fi
+[ -n "$ROOT" ] || rescue "no partition named rp4root"
+mount -t ext4 -o rw,noatime /dev/$ROOT /newroot || rescue "cannot mount /dev/$ROOT"
+[ -x /newroot/usr/lib/systemd/systemd ] || rescue "/newroot has no systemd"
+
+say "switching to /dev/$ROOT"
+cp $LOG /mnt/boot/rp4-logs/ 2>/dev/null; mountpoint -q /mnt/boot && umount /mnt/boot
+umount -l /sys/kernel/config 2>/dev/null
+mount --move /dev /newroot/dev
+mount --move /run /newroot/run
+umount /dev/pts 2>/dev/null
+umount -l /sys; umount -l /proc
+exec switch_root /newroot /usr/lib/systemd/systemd

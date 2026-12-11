@@ -1,0 +1,707 @@
+Panic#2 Part1
+<6>[    0.132942] ramoops: attached ramoops:dmesg(2/7) 0x11e00@0x200023c00: 12 header, 65044 data, 8160 ecc (16/128)
+<6>[    0.132967] ramoops: ramoops:dmesg(3/7): found existing empty buffer
+<6>[    0.132976] ramoops: attached ramoops:dmesg(3/7) 0x11e00@0x200035a00: 12 header, 65044 data, 8160 ecc (16/128)
+<6>[    0.132998] ramoops: ramoops:dmesg(4/7): found existing empty buffer
+<6>[    0.133006] ramoops: attached ramoops:dmesg(4/7) 0x11e00@0x200047800: 12 header, 65044 data, 8160 ecc (16/128)
+<6>[    0.133028] ramoops: ramoops:dmesg(5/7): found existing empty buffer
+<6>[    0.133036] ramoops: attached ramoops:dmesg(5/7) 0x11e00@0x200059600: 12 header, 65044 data, 8160 ecc (16/128)
+<6>[    0.133056] ramoops: ramoops:dmesg(6/7): found existing empty buffer
+<6>[    0.133064] ramoops: attached ramoops:dmesg(6/7) 0x11e00@0x20006b400: 12 header, 65044 data, 8160 ecc (16/128)
+<6>[    0.133084] ramoops: ramoops:dmesg(7/7): found existing empty buffer
+<6>[    0.133092] ramoops: attached ramoops:dmesg(7/7) 0x11e00@0x20007d200: 12 header, 65044 data, 8160 ecc (16/128)
+<6>[    0.133123] ramoops: ramoops:console: found existing buffer, size 80487, start 80487
+<6>[    0.165307] ramoops: attached ramoops:console 0x40000@0x20008f000: 12 header, 232980 data, 29152 ecc (16/128)
+<6>[    0.165336] ramoops: ramoops:pmsg: found existing empty buffer
+<6>[    0.165345] ramoops: attached ramoops:pmsg 0x10000@0x2000cf000: 12 header, 58228 data, 7296 ecc (16/128)
+<6>[    0.165371] ramoops: ramoops:ftrace(0/7): found existing empty buffer
+<6>[    0.165380] ramoops: attached ramoops:ftrace(0/7) 0x200@0x2000df000: 12 header, 420 data, 80 ecc (16/128)
+<6>[    0.165401] ramoops: ramoops:ftrace(1/7): found existing empty buffer
+<6>[    0.165409] ramoops: attached ramoops:ftrace(1/7) 0x200@0x2000df200: 12 header, 420 data, 80 ecc (16/128)
+<6>[    0.165429] ramoops: ramoops:ftrace(2/7): found existing empty buffer
+<6>[    0.165436] ramoops: attached ramoops:ftrace(2/7) 0x200@0x2000df400: 12 header, 420 data, 80 ecc (16/128)
+<6>[    0.165455] ramoops: ramoops:ftrace(3/7): found existing empty buffer
+<6>[    0.165463] ramoops: attached ramoops:ftrace(3/7) 0x200@0x2000df600: 12 header, 420 data, 80 ecc (16/128)
+<6>[    0.165482] ramoops: ramoops:ftrace(4/7): found existing empty buffer
+<6>[    0.165490] ramoops: attached ramoops:ftrace(4/7) 0x200@0x2000df800: 12 header, 420 data, 80 ecc (16/128)
+<6>[    0.165509] ramoops: ramoops:ftrace(5/7): found existing empty buffer
+<6>[    0.165516] ramoops: attached ramoops:ftrace(5/7) 0x200@0x2000dfa00: 12 header, 420 data, 80 ecc (16/128)
+<6>[    0.165535] ramoops: ramoops:ftrace(6/7): found existing empty buffer
+<6>[    0.165543] ramoops: attached ramoops:ftrace(6/7) 0x200@0x2000dfc00: 12 header, 420 data, 80 ecc (16/128)
+<6>[    0.165561] ramoops: ramoops:ftrace(7/7): found existing empty buffer
+<6>[    0.165569] ramoops: attached ramoops:ftrace(7/7) 0x200@0x2000dfe00: 12 header, 420 data, 80 ecc (16/128)
+<6>[    0.165591] printk: legacy console [ramoops-1] enabled
+<6>[    0.186572] pstore: Registered ramoops as persistent store backend
+<6>[    0.186673] ramoops: using 0xe0000@0x200000000, ecc: 16
+<6>[    0.190564] thermal_sys: Registered thermal governor 'step_wise'
+<6>[    0.190569] thermal_sys: Registered thermal governor 'power_allocator'
+<6>[    0.190738] cpuidle: using governor menu
+<6>[    0.191132] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+<6>[    0.191315] ASID allocator initialised with 65536 entries
+<6>[    0.194030] Serial: AMBA PL011 UART driver
+<6>[    0.200316] mt6893-pinctrl 10005000.pinctrl: EINT 12 left unmasked (owned by another core)
+<6>[    0.249184] /mdpsys_config@1f000000: Fixed dependency cycle(s) with /mdpsys_config@1f000000
+<6>[    0.260858] /dsi@1400e000/panel@0: Fixed dependency cycle(s) with /dsi@1400e000
+<6>[    0.260936] /dsi@1400e000: Fixed dependency cycle(s) with /dsi@1400e000/panel@0
+<6>[    0.263591] /dispsys_config@14116000: Fixed dependency cycle(s) with /dispsys_config@14116000
+<6>[    0.271167] /camsys@1a000000: Fixed dependency cycle(s) with /camsys@1a000000
+<6>[    0.278094] /imgsys_config@15020000: Fixed dependency cycle(s) with /imgsys_config@15020000
+<6>[    0.299062] /i2c5@11F00000/pmic@34/tcpc/connector: Fixed dependency cycle(s) with /i2c6@11F01000/typec-mux@50
+<6>[    0.299187] /i2c6@11F01000/typec-mux@50: Fixed dependency cycle(s) with /i2c5@11F00000/pmic@34/tcpc/connector
+<6>[    0.312882] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+<6>[    0.312951] HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+<6>[    0.313052] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+<6>[    0.313151] HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+<6>[    0.313208] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+<6>[    0.313305] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+<6>[    0.313361] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+<6>[    0.313456] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+<6>[    0.315735] ACPI: Interpreter disabled.
+<6>[    0.329883] iommu: Default domain type: Translated
+<6>[    0.329949] iommu: DMA domain TLB invalidation policy: strict mode
+<5>[    0.330503] SCSI subsystem initialized
+<7>[    0.330650] libata version 3.00 loaded.
+<6>[    0.330840] usbcore: registered new interface driver usbfs
+<6>[    0.330961] usbcore: registered new interface driver hub
+<6>[    0.331031] usbcore: registered new device driver usb
+<6>[    0.334925] pps_core: LinuxPPS API ver. 1 registered
+<6>[    0.334985] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+<6>[    0.335088] PTP clock support registered
+<6>[    0.335461] EDAC MC: Ver: 3.0.0
+<6>[    0.335944] scmi_core: SCMI protocol bus registered
+<6>[    0.338795] FPGA manager framework
+<6>[    0.339797] vgaarb: loaded
+<6>[    0.340382] clocksource: Switched to clocksource arch_sys_counter
+<5>[    0.340624] VFS: Disk quotas dquot_6.6.0
+<6>[    0.340733] VFS: Dquot-cache hash table entries: 512 (4096 bytes)
+<6>[    0.340965] pnp: PnP ACPI: disabled
+<6>[    0.344897] NET: Registered PF_INET protocol family
+<6>[    0.345173] IP idents hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+<6>[    0.349373] tcp_listen_portaddr_hash hash table entries: 4096 (order: 4, 65536 bytes, linear)
+<6>[    0.349496] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+<6>[    0.349600] TCP established hash table entries: 65536 (order: 7, 524288 bytes, linear)
+<6>[    0.349830] TCP bind hash table entries: 65536 (order: 9, 2097152 bytes, linear)
+<6>[    0.350293] TCP: Hash tables configured (established 65536 bind 65536)
+<6>[    0.350449] UDP hash table entries: 4096 (order: 6, 262144 bytes, linear)
+<6>[    0.350658] NET: Registered PF_UNIX/PF_LOCAL protocol family
+<6>[    0.351031] RPC: Registered named UNIX socket transport module.
+<6>[    0.351091] RPC: Registered udp transport module.
+<6>[    0.351183] RPC: Registered tcp transport module.
+<6>[    0.351235] RPC: Registered tcp-with-tls transport module.
+<6>[    0.351327] RPC: Registered tcp NFSv4.1 backchannel transport module.
+<6>[    0.351710] PCI: CLS 0 bytes, default 64
+<6>[    0.356461] kvm [1]: HYP mode not available
+<5>[    0.357238] Initialise system trusted keyrings
+<6>[    0.357464] workingset: timestamp_bits=42 (anon: 37) max_order=21 bucket_order=0 (anon: 0)
+<6>[    0.357778] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+<5>[    0.358049] NFS: Registering the id_resolver key type
+<5>[    0.358119] Key type id_resolver registered
+<5>[    0.358213] Key type id_legacy registered
+<6>[    0.358279] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+<6>[    0.358334] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+<6>[    0.358681] NET: Registered PF_ALG protocol family
+<5>[    0.358783] Key type asymmetric registered
+<5>[    0.358839] Asymmetric key parser 'x509' registered
+<6>[    0.358916] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 241)
+<6>[    0.359014] io scheduler mq-deadline registered
+<6>[    0.359069] io scheduler kyber registered
+<6>[    0.359185] io scheduler bfq registered
+<6>[    0.391147] Unpacking initramfs...
+<6>[    0.413808] ledtrig-cpu: registered to indicate activity on CPUs
+<6>[    0.485395] mt6893-scpsys-clk 10001000.scpsys: boot: PWR_STATUS 10180e00/10180e01 DIS_PWR_CON 0000000d
+<6>[    0.485522] mt6893-scpsys-clk 10001000.scpsys: boot: MFG0_PWR_CON 00001112
+<6>[    0.485582] mt6893-scpsys-clk 10001000.scpsys: boot: MFG1_PWR_CON 00001112
+<6>[    0.485680] mt6893-scpsys-clk 10001000.scpsys: boot: MFG2_PWR_CON 00001112
+<6>[    0.485780] mt6893-scpsys-clk 10001000.scpsys: boot: MFG3_PWR_CON 00001112
+<6>[    0.485838] mt6893-scpsys-clk 10001000.scpsys: boot: MFG4_PWR_CON 00001112
+<6>[    0.485937] mt6893-scpsys-clk 10001000.scpsys: boot: MFG5_PWR_CON 00001112
+<6>[    0.485995] mt6893-scpsys-clk 10001000.scpsys: boot: MFG6_PWR_CON 00001112
+<6>[    0.486098] mt6893-scpsys-clk 10001000.scpsys: boot: bus prot EN 00000080/00000000/00000000/000000c0 STA1 e70c508e/519c0000/000000e7/000500c0
+<6>[    0.486292] mt6893-scpsys-clk 10001000.scpsys: MTCMOS clocks: 7 real (MFG), 33 placeholders
+<6>[    0.560401] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+<6>[    0.563834] printk: console [ttyS0] disabled
+<6>[    0.584259] 11002000.serial: ttyS0 MMIO32:0x0000000011002000 (irq = 240, base_baud = 1625000) is a ST16650V2
+<6>[    0.584505] printk: console [ttyS0] enabled
+<6>[    0.605203] 11003000.serial: ttyS1 MMIO32:0x0000000011003000 (irq = 241, base_baud = 1625000) is a ST16650V2
+<6>[    0.605429] serial serial0: tty port ttyS1 registered
+<6>[    0.610674] msm_serial: driver initialized
+<6>[    0.612437] SuperH (H)SCI(F) driver initialized
+<6>[    0.613612] STM32 USART driver initialized
+<6>[    0.623456] mi_disp_core:[mi_disp_core_init:148] mi disp_core driver initialized!
+<6>[    0.623567] mi_disp_core:[mi_disp_cdev_register:54] cdev name = disp_feature, dev_id = (510:0)
+<6>[    0.623689] mi_disp_log:[mi_disp_feature_init:499] mi disp_feature driver initialized!
+<6>[    0.623896] mi_disp_core:[mi_disp_cdev_register:54] cdev name = disp_log, dev_id = (509:0)
+<6>[    0.623968] mi_disp_log:[mi_disp_log_init:641] mi disp_log driver initialized!
+<6>[    0.645997] [DPTX][mtk_drm_dp_probe_real line:4287]
+<6>[    0.646074] [DPTX]get phy_params fail, use default val, ret -22
+<6>[    0.646376] mediatek-drm-dp 14800000.dp_tx: rp4pro: DPTX eFuse 0x11C101B8 (LK devinfo 114 of 220) = 0x060f8999
+<6>[    0.646515] [DPTX]aux hw_mutex = 0xc233cf30
+<6>[    0.646574] [DPTX]comp_id 107, type 27, irq 242
+<6>[    0.646703] [DPTX]create_switch_class susesess
+<6>[    0.646796] [DPTX]device create ok,index:0x1
+<6>[    0.647074] mediatek-drm-dp 14800000.dp_tx: rp4pro: DPTX ready: irq 242 (off until the DP_TX island is on), mt6885 HAL 1, SW HPD only
+<5>[    0.653489] [mml_pq_core][flow]mml_pq_core_init result: 0
+<5>[    0.653597] [mml]mml_topology_register_ip ip mt6895
+<6>[    0.654774] [drm] Initialized simpledrm 1.0.0 for 7e3b0000.framebuffer on minor 0
+<6>[    0.671629] Console: switching to colour frame buffer device 111x34
+<6>[    0.681993] simple-framebuffer 7e3b0000.framebuffer: [drm] fb0: simpledrmdrmfb frame buffer device
+<6>[    0.688994] loop: module loaded
+<5>[    0.689792] [cmdq] cmdq_drv_init enter
+<5>[    0.689894] [cmdq] cmdq_util_init begin
+<5>[    0.690064] [cmdq] cmdq_util_init end
+<5>[    0.695384] mtk_cmdq_mbox 10228000.gce_mbox: cmdq thread:24 shift:3 mminfra:0x0 base:0xffff800083754000 pa:0x10228000
+<5>[    0.697328] [cmdq] cmdq thread:24 shift:3 base:0xffff800083754000 pa:0x10228000
+<5>[    0.697328] 
+<5>[    0.699029] [cmdq] mbox set dma mask bit:32 result:0
+<5>[    0.699029] 
+<5>[    0.705374] [cmdq] init cmd buffer:0xffff800083713000 (0xf0000000)
+<5>[    0.708412] [cmdq] failed to get mediatek,smi
+<5>[    0.709473] [cmdq] failed to find smi node
+<5>[    0.710346] mtk_cmdq_mbox 10228000.gce_mbox: register mailbox successfully
+<5>[    0.711585] [cmdq] cmdq_util_track_ctrl cmdq:(____ptrval____) sec:false
+<5>[    0.712517] [cmdq] cmdq_util_get_hw_id cmdq_platform->util_hw_id is NULL 
+<5>[    0.714008] mtk_cmdq_mbox 10318000.gce_mbox_m: cmdq thread:24 shift:3 mminfra:0x0 base:0xffff800083774000 pa:0x10318000
+<5>[    0.715827] [cmdq] cmdq thread:24 shift:3 base:0xffff800083774000 pa:0x10318000
+<5>[    0.715827] 
+<5>[    0.717761] [cmdq] mbox set dma mask bit:32 result:0
+<5>[    0.717761] 
+<5>[    0.720319] [cmdq] init cmd buffer:0xffff800083734000 (0xf0004000)
+<5>[    0.721404] [cmdq] failed to get mediatek,smi
+<5>[    0.722434] [cmdq] failed to find smi node
+<5>[    0.723422] mtk_cmdq_mbox 10318000.gce_mbox_m: register mailbox successfully
+<5>[    0.724674] [cmdq] cmdq_util_track_ctrl cmdq:(____ptrval____) sec:false
+<5>[    0.725692] [cmdq] cmdq_util_get_hw_id cmdq_platform->util_hw_id is NULL 
+<5>[    0.727808] [cmdq] cmdq_helper_init enter
+<5>[    0.728942] [cmdq] hwid:0 client:0000000000000000
+<5>[    0.729820] [cmdq][err] unknown addr:10318000 @cmdq_util_hw_id,154
+<5>[    0.730741] [cmdq] hwid:0 client:0000000000000000
+<6>[    0.740246] megasas: 07.734.00.00-rc1
+<6>[    0.762041] tun: Universal TUN/TAP device driver, 1.6
+<6>[    0.765428] VFIO - User Level meta-driver version: 0.3
+<4>[    0.775586] mtu3 11201000.usb: supply vbus not found, using dummy regulator
+<6>[    0.780165] mtu3 11201000.usb: dr_mode: 3, drd: auto
+<6>[    0.781056] mtu3 11201000.usb: u2p_dis_msk: 0, u3p_dis_msk: 0
+<6>[    0.782300] mtu3 11201000.usb: usb3-drd: 0
+<6>[    0.783227] mtu3 11201000.usb: irq 253
+<6>[    0.784083] mtu3 11201000.usb: IP version 0x1001(U3 IP)
+<6>[    0.784860] mtu3 11201000.usb: max_speed: high-speed
+<6>[    0.785757] mtu3 11201000.usb: fifosz/epnum: Tx=0x2000/8, Rx=0x2000/8
+<6>[    0.786590] mtu3 11201000.usb: dma mask: 36 bits
+<6>[    0.788989] mtu3 11201000.usb: xHCI platform device register success...
+<6>[    0.792407] mtu3 11201000.usb: set role : device (phy_host_mode 1)
+<4>[    0.795851] xhci-mtk 11200000.usb: supply vbus not found, using dummy regulator
+<6>[    0.797027] xhci-mtk 11200000.usb: xHCI Host Controller
+<6>[    0.797805] xhci-mtk 11200000.usb: new USB bus registered, assigned bus number 1
+<6>[    0.798520] xhci-mtk 11200000.usb: USB0 root hub has no ports
+<6>[    0.799204] xhci-mtk 11200000.usb: hcc params 0x01400f99 hci version 0x110 quirks 0x0000000000200010
+<6>[    0.799944] xhci-mtk 11200000.usb: irq 254, io mem 0x11200000
+<6>[    0.801132] hub 1-0:1.0: USB hub found
+<6>[    0.801849] hub 1-0:1.0: 1 port detected
+<6>[    0.803545] usbcore: registered new interface driver usb-storage
+<6>[    0.812424] input: mtk-pmic-keys as /devices/platform/10026000.pwrap/10026000.pwrap:mt6359-pmic/mt6359-keys/input/input0
+<6>[    0.876569] input: mtk-kpd as /devices/platform/10010000.kp/input/input1
+<6>[    0.880490] mtk-kpd 10010000.kp: mtk keypad ready (72 keys, irq 255)
+<4>[    0.882296] mt6577-uart 11003000.serial: failed to request DMA
+<6>[    0.883424] input: Retroid Pocket Controller as /devices/platform/11003000.serial/11003000.serial:0/11003000.serial:0.0/serial0/serial0-0/input/input2
+<6>[    0.887905] mt6397-rtc mt6359-rtc: registered as rtc0
+<6>[    0.889126] mt6397-rtc mt6359-rtc: setting system clock to 2086-12-10T02:57:58 UTC (3690327478)
+<6>[    0.892443] i2c_dev: i2c /dev entries driver
+<4>[    0.900435] mt6360-adc: Failed to locate of_node [id: -2]
+<4>[    0.902263] platform mt6360-chg.2.auto: DMA mask not set
+<4>[    0.904101] mt6360-led: Failed to locate of_node [id: -2]
+<4>[    0.906993] platform mt6360-tcpc.5.auto: DMA mask not set
+<6>[    0.910049] rp4pro-dpxbar 3-0050: power-gpios: boot state output 0 -> output 1 (0)
+<6>[    0.911175] rp4pro-dpxbar 3-0050: enable-gpios: boot state output 0 -> output 0 (0)
+<6>[    0.912351] rp4pro-dpxbar 3-0050: ready: orientation switch + mode switch; chip not addressed until a partner attaches (GPIO112 high)
+<6>[    0.923011] mt6359-pwrc pmic-poweroff: PONSTS=0x0 POFFSTS=0x0 PPCCTL0=0x1 [0xa12]=0x21e0 TOPSTATUS=0x6
+<6>[    0.926288] vtp: Bringing 1800000uV into 2800000-2800000uV
+<6>[    0.928973] rp4pro-sgm41513 1-001a: rp4pro-sgm41513 before: 00=04 01=8b 02=b0 03=fd 04=58 05=87 06=e0 07=4c 08=24 0a=80 0b=00
+<6>[    0.933183] rp4pro-sgm41513 1-001a: rp4pro-sgm41513 after: 00=04 01=8b 02=b0 03=fd 04=58 05=87 06=e0 07=4c 08=24 0a=80 0b=00
+<6>[    0.935782] rp4pro-sgm41513 1-001a: rp4pro-sgm41513: charging off (CHG_CONFIG 0), watchdog off, VREG 4208 mV; REG08 0x24 CHRG_STAT 0
+<6>[    0.949087] mtk-lvts-thermal 1100b000.lvts: Loaded LVTS calibration from /chosen/atag,devinfo (words=220, gt=60)
+<6>[    0.951751] mtk-lvts-thermal 1100b000.lvts: golden temp=60
+<6>[    0.957139] thermal_sys: No trip points found for lvts@1100b000 id=0
+<6>[    0.962941] thermal_sys: No trip points found for lvts@1100b000 id=1
+<6>[    0.978492] thermal_sys: No trip points found for lvts@1100b000 id=4
+<6>[    0.984279] thermal_sys: No trip points found for lvts@1100b000 id=5
+<6>[    0.990528] thermal_sys: No trip points found for lvts@1100b000 id=6
+<6>[    0.996271] thermal_sys: No trip points found for lvts@1100b000 id=7
+<6>[    1.001835] thermal_sys: No trip points found for lvts@1100b000 id=8
+<6>[    1.007769] mtk-lvts-thermal 11278000.lvts: Loaded LVTS calibration from /chosen/atag,devinfo (words=220, gt=60)
+<6>[    1.009952] mtk-lvts-thermal 11278000.lvts: golden temp=60
+<6>[    1.054687] mtk-wdt 10007000.toprgu: Watchdog enabled (timeout=31 sec, nowayout=0)
+<6>[    1.061629] mtk-mcupm-cpufreq 11bc00.cpufreq: csram guard 55aa55aa aa55aa55 tbl[0] 008507d0 data 55aa55aa sched_dis 1
+<6>[    1.063910] mtk-mcupm-cpufreq 11bc00.cpufreq: cluster 0: cur idx 6 req idx 6 ppm 0000000f onoff 00000000
+<6>[    1.067167] mtk-mcupm-cpufreq 11bc00.cpufreq: cluster 1: cur idx 15 req idx 15 ppm 0000000f onoff 00000000
+<6>[    1.068753] mtk-mcupm-cpufreq 11bc00.cpufreq: cluster 2: cur idx 15 req idx 15 ppm 0000000f onoff 00000000
+<6>[    1.070027] mtk-mcupm-cpufreq 11bc00.cpufreq: mbox at probe: send sta 0x00000000 recv sta 0x00000000
+<6>[    1.072024] mtk-mcupm-cpufreq 11bc00.cpufreq: pmic hwcid 0x5930 (MT6359P)
+<6>[    1.073297] mtk-mcupm-cpufreq 11bc00.cpufreq: rails (read-only): vproc1 650000 uV vsram1 750000 uV (rg 750000), vproc2 1000000 uV vsram2 1000000 uV (rg 1000000)
+<6>[    1.075591] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: segment guard: devinfo segment 0x10 = FY_26G26G (cpu level 0)
+<6>[    1.080926] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: LL before: SVSEN 0x00000000 INTEN 0x00000000 INTSTS 0x00000000
+<6>[    1.083243] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: L before: SVSEN 0x00000000 INTEN 0x00000000 INTSTS 0x00000000
+<6>[    1.085493] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: B before: SVSEN 0x00000000 INTEN 0x00000000 INTSTS 0x00000000
+<6>[    1.087734] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: CCI before: SVSEN 0x00000000 INTEN 0x00000000 INTSTS 0x00000000
+<6>[    1.090019] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: picachu RES0 0x00150003 devinfo 0x00150003
+<6>[    1.091254] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: picachu RES1 0x925f24e2 devinfo 0x925f24e2
+<6>[    1.092555] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: picachu RES2 0x84a624fb devinfo 0x84a624fb
+<6>[    1.093880] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: picachu RES3 0x245e2584 devinfo 0x245e2584
+<6>[    1.095171] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: picachu RES4 0x26552493 devinfo 0x26552493
+<6>[    1.096442] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: picachu RES5 0xf3a624c6 devinfo 0xf3a624c6
+<6>[    1.097747] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: picachu RES6 0x00000000 devinfo 0x00000000
+<6>[    1.098986] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: picachu RES7 0xd64d2485 devinfo 0xd64d2485
+<6>[    1.100170] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: picachu RES8 0xd2532493 devinfo 0xd2532493
+<6>[    1.101304] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: picachu RES9 0x9aa724c6 devinfo 0x9aa724c6
+<6>[    1.102429] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: picachu RES10 0x89a92497 devinfo 0x89a92497
+<6>[    1.103525] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: picachu RES11 0xc24c24e2 devinfo 0xc24c24e2
+<6>[    1.104563] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: picachu RES12 0x95a324fb devinfo 0x95a324fb
+<6>[    1.105553] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: picachu RES13 0xa8fb1b03 devinfo 0xa8fb1b03
+<6>[    1.106526] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: INFO LL seg1 VDESIGN30 0x00001635 byte at/past LIMITVALS VMIN/VMAX (not a bound, no effect on apply)
+<6>[    1.109052] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: INFO L seg2 VDESIGN30 0x00001232 byte at/past LIMITVALS VMIN/VMAX (not a bound, no effect on apply)
+<6>[    1.111636] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: INFO B seg2 VDESIGN30 0x00001831 byte at/past LIMITVALS VMIN/VMAX (not a bound, no effect on apply)
+<6>[    1.114253] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: INFO CCI seg2 VDESIGN30 0x00001835 byte at/past LIMITVALS VMIN/VMAX (not a bound, no effect on apply)
+<6>[    1.117121] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: mode eem=2 (compute, apply if every check passes), cpufreq mode=1
+<6>[    1.119165] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: devinfo count 220 seg word 0x00000010 RES0-6 00150003 925f24e2 84a624fb 245e2584 26552493 f3a624c6 00000000
+<6>[    1.121195] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: devinfo RES7-13 d64d2485 d2532493 9aa724c6 89a92497 c24c24e2 95a324fb a8fb1b03
+<6>[    1.123204] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: efuse FT_PGM=3 FT_BIN=0 seg=0x10
+<6>[    1.124257] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: svs CORESEL at start 0x00000100; picachu: signature 0xa5001100, 14 words, equal to devinfo
+<6>[    1.126222] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: INIT02 of all detectors took 10618 us
+<6>[    1.127384] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: LL: INIT02 ok; zones cpu-little0..3 coldest 42544 mC hottest 43854 mC, guard +0 steps (0 uV); effective = calibrated
+<6>[    1.129653] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: LL seg1 fuse RES2 OPP4..15 (1525..500 MHz) FREQPCT30 0x3299 ran VDESIGN30 0x00001635 VOP30 0x18181c3b INTSTS 0x00000001 SVSEN 0x00000005 v_hi 731250 uV v_lo 537500 uV
+<6>[    1.132202] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: LL seg0 fuse RES1 OPP0..3 (2000..1625 MHz) FREQPCT30 0xa3c8 ran VDESIGN30 0x00003745 VOP30 0x18183d4b INTSTS 0x00000001 SVSEN 0x00000005 v_hi 831250 uV v_lo 743750 uV
+<6>[    1.135001] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: LL OPP00 2000 MHz pct 200: nominal 1000000 uV raw 0x45  831250 uV +guard  831250 uV -> effective  831250 uV (-168750 uV)
+<6>[    1.137946] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: LL OPP01 1800 MHz pct 180: nominal  950000 uV raw 0x3e  787500 uV +guard  787500 uV -> effective  787500 uV (-162500 uV)
+<6>[    1.141071] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: LL OPP02 1725 MHz pct 173: nominal  931250 uV raw 0x3b  768750 uV +guard  768750 uV -> effective  768750 uV (-162500 uV)
+<6>[    1.144452] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: LL OPP03 1625 MHz pct 163: nominal  906250 uV raw 0x37  743750 uV +guard  743750 uV -> effective  743750 uV (-162500 uV)
+<6>[    1.144460] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: LL OPP04 1525 MHz pct 153: nominal  881250 uV raw 0x35  731250 uV +guard  731250 uV -> effective  731250 uV (-150000 uV)
+<6>[    1.151656] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: LL OPP05 1450 MHz pct 145: nominal  862500 uV raw 0x33  718750 uV +guard  718750 uV -> effective  718750 uV (-143750 uV)
+<6>[    1.154990] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: LL OPP06 1350 MHz pct 135: nominal  837500 uV raw 0x30  700000 uV +guard  700000 uV -> effective  700000 uV (-137500 uV)
+<6>[    1.158342] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: LL OPP07 1250 MHz pct 125: nominal  812500 uV raw 0x2d  681250 uV +guard  681250 uV -> effective  681250 uV (-131250 uV)
+<6>[    1.161713] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: LL OPP08 1075 MHz pct 108: nominal  768750 uV raw 0x28  650000 uV +guard  650000 uV -> effective  650000 uV (-118750 uV)
+<6>[    1.165048] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: LL OPP09 1000 MHz pct 100: nominal  750000 uV raw 0x26  637500 uV +guard  637500 uV -> effective  637500 uV (-112500 uV)
+<6>[    1.168387] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: LL OPP10  925 MHz pct  93: nominal  731250 uV raw 0x23  618750 uV +guard  618750 uV -> effective  618750 uV (-112500 uV)
+<6>[    1.171815] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: LL OPP11  850 MHz pct  85: nominal  712500 uV raw 0x21  606250 uV +guard  606250 uV -> effective  606250 uV (-106250 uV)
+<6>[    1.175230] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: LL OPP12  750 MHz pct  75: nominal  687500 uV raw 0x1e  587500 uV +guard  587500 uV -> effective  587500 uV (-100000 uV)
+<6>[    1.178651] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: LL OPP13  675 MHz pct  68: nominal  668750 uV raw 0x1c  575000 uV +guard  575000 uV -> effective  575000 uV (-93750 uV)
+<6>[    1.182121] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: LL OPP14  600 MHz pct  60: nominal  650000 uV raw 0x1a  562500 uV +guard  562500 uV -> effective  562500 uV (-87500 uV)
+<6>[    1.185513] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: LL OPP15  500 MHz pct  50: nominal  650000 uV raw 0x16  537500 uV +guard  537500 uV -> effective  550000 uV (-100000 uV)
+<6>[    1.188923] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: L: INIT02 ok; zones cpu-big0..3 coldest 40001 mC hottest 41573 mC, guard +0 steps (0 uV); effective = calibrated
+<6>[    1.192285] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: L seg2 fuse RES5 OPP6..15 (1740..437 MHz) FREQPCT30 0x1143 ran VDESIGN30 0x00001232 VOP30 0x18181838 INTSTS 0x00000001 SVSEN 0x00000005 v_hi 712500 uV v_lo 512500 uV
+<6>[    1.195724] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: L seg1 fuse RES4 OPP0..5 (2600..1855 MHz) FREQPCT30 0x4864 ran VDESIGN30 0x00003855 VOP30 0x18183e5b INTSTS 0x00000001 SVSEN 0x00000005 v_hi 931250 uV v_lo 750000 uV
+<6>[    1.199151] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: L OPP00 2600 MHz pct 100: nominal 1050000 uV raw 0x55  931250 uV +guard  931250 uV -> effective  931250 uV (-118750 uV)
+<6>[    1.202609] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: L OPP01 2507 MHz pct  97: nominal 1031250 uV raw 0x52  912500 uV +guard  912500 uV -> effective  912500 uV (-118750 uV)
+<6>[    1.206024] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: L OPP02 2354 MHz pct  91: nominal 1000000 uV raw 0x4c  875000 uV +guard  875000 uV -> effective  875000 uV (-125000 uV)
+<6>[    1.209481] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: L OPP03 2200 MHz pct  85: nominal  968750 uV raw 0x46  837500 uV +guard  837500 uV -> effective  837500 uV (-131250 uV)
+<6>[    1.212949] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: L OPP04 1985 MHz pct  77: nominal  918750 uV raw 0x3e  787500 uV +guard  787500 uV -> effective  787500 uV (-131250 uV)
+<6>[    1.216347] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: L OPP05 1855 MHz pct  72: nominal  893750 uV raw 0x38  750000 uV +guard  750000 uV -> effective  750000 uV (-143750 uV)
+<6>[    1.219745] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: L OPP06 1740 MHz pct  67: nominal  868750 uV raw 0x32  712500 uV +guard  712500 uV -> effective  712500 uV (-156250 uV)
+<6>[    1.223170] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: L OPP07 1624 MHz pct  63: nominal  843750 uV raw 0x30  700000 uV +guard  700000 uV -> effective  700000 uV (-143750 uV)
+<6>[    1.226584] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: L OPP08 1537 MHz pct  60: nominal  831250 uV raw 0x2e  687500 uV +guard  687500 uV -> effective  687500 uV (-143750 uV)
+<6>[    1.230047] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: L OPP09 1451 MHz pct  56: nominal  812500 uV raw 0x2b  668750 uV +guard  668750 uV -> effective  668750 uV (-143750 uV)
+<6>[    1.233476] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: L OPP10 1335 MHz pct  52: nominal  787500 uV raw 0x29  656250 uV +guard  656250 uV -> effective  656250 uV (-131250 uV)
+<6>[    1.236910] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: L OPP11 1162 MHz pct  45: nominal  750000 uV raw 0x24  625000 uV +guard  625000 uV -> effective  625000 uV (-125000 uV)
+<6>[    1.240370] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: L OPP12 1046 MHz pct  41: nominal  725000 uV raw 0x22  612500 uV +guard  612500 uV -> effective  612500 uV (-112500 uV)
+<6>[    1.243802] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: L OPP13  902 MHz pct  35: nominal  693750 uV raw 0x1e  587500 uV +guard  587500 uV -> effective  587500 uV (-106250 uV)
+<6>[    1.247184] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: L OPP14  700 MHz pct  27: nominal  650000 uV raw 0x19  556250 uV +guard  556250 uV -> effective  556250 uV (-93750 uV)
+<6>[    1.250584] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: L OPP15  437 MHz pct  17: nominal  650000 uV raw 0x19  556250 uV +guard  556250 uV -> effective  556250 uV (-93750 uV)
+<6>[    1.253932] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: B: INIT02 ok; zones cpu-big0..3 coldest 40048 mC hottest 41435 mC, guard +0 steps (0 uV); effective = calibrated
+<6>[    1.257264] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: B seg2 fuse RES9 OPP7..15 (1820..659 MHz) FREQPCT30 0x215b ran VDESIGN30 0x00001831 VOP30 0x18181e37 INTSTS 0x00000001 SVSEN 0x00000005 v_hi 706250 uV v_lo 550000 uV
+<6>[    1.260727] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: B seg1 fuse RES8 OPP0..6 (2600..1938 MHz) FREQPCT30 0x6182 ran VDESIGN30 0x00003653 VOP30 0x18183c59 INTSTS 0x00000001 SVSEN 0x00000005 v_hi 918750 uV v_lo 737500 uV
+<6>[    1.264188] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: B OPP00 2600 MHz pct 130: nominal 1050000 uV raw 0x53  918750 uV +guard  918750 uV -> effective  918750 uV (-131250 uV)
+<6>[    1.267578] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: B OPP01 2529 MHz pct 127: nominal 1031250 uV raw 0x51  906250 uV +guard  906250 uV -> effective  906250 uV (-125000 uV)
+<6>[    1.270969] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: B OPP02 2410 MHz pct 121: nominal 1006250 uV raw 0x4c  875000 uV +guard  875000 uV -> effective  875000 uV (-131250 uV)
+<6>[    1.274426] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: B OPP03 2292 MHz pct 115: nominal  981250 uV raw 0x46  837500 uV +guard  837500 uV -> effective  837500 uV (-143750 uV)
+<6>[    1.277838] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: B OPP04 2127 MHz pct 107: nominal  943750 uV raw 0x3f  793750 uV +guard  793750 uV -> effective  793750 uV (-150000 uV)
+<6>[    1.281330] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: B OPP05 2032 MHz pct 102: nominal  925000 uV raw 0x3b  768750 uV +guard  768750 uV -> effective  768750 uV (-156250 uV)
+<6>[    1.284775] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: B OPP06 1938 MHz pct  97: nominal  900000 uV raw 0x36  737500 uV +guard  737500 uV -> effective  737500 uV (-162500 uV)
+<6>[    1.288209] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: B OPP07 1820 MHz pct  91: nominal  875000 uV raw 0x31  706250 uV +guard  706250 uV -> effective  706250 uV (-168750 uV)
+<6>[    1.291655] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: B OPP08 1745 MHz pct  88: nominal  856250 uV raw 0x30  700000 uV +guard  700000 uV -> effective  700000 uV (-156250 uV)
+<6>[    1.295081] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: B OPP09 1632 MHz pct  82: nominal  831250 uV raw 0x2e  687500 uV +guard  687500 uV -> effective  687500 uV (-143750 uV)
+<6>[    1.298527] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: B OPP10 1482 MHz pct  75: nominal  800000 uV raw 0x2b  668750 uV +guard  668750 uV -> effective  668750 uV (-131250 uV)
+<6>[    1.301977] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: B OPP11 1370 MHz pct  69: nominal  775000 uV raw 0x28  650000 uV +guard  650000 uV -> effective  650000 uV (-125000 uV)
+<6>[    1.305420] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: B OPP12 1258 MHz pct  63: nominal  750000 uV raw 0x25  631250 uV +guard  631250 uV -> effective  631250 uV (-118750 uV)
+<6>[    1.308830] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: B OPP13 1108 MHz pct  56: nominal  725000 uV raw 0x22  612500 uV +guard  612500 uV -> effective  612500 uV (-112500 uV)
+<6>[    1.312277] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: B OPP14  921 MHz pct  47: nominal  693750 uV raw 0x1f  593750 uV +guard  593750 uV -> effective  593750 uV (-100000 uV)
+<6>[    1.315666] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: B OPP15  659 MHz pct  33: nominal  650000 uV raw 0x18  550000 uV +guard  550000 uV -> effective  550000 uV (-100000 uV)
+<6>[    1.315675] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: CCI: INIT02 ok; zones cpu-little0..3 + cpu-big0..3 coldest 39909 mC hottest 43854 mC, guard +0 steps (0 uV); effective = calibrated
+<6>[    1.322891] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: CCI seg2 fuse RES12 OPP6..15 (1182..520 MHz) FREQPCT30 0x3477 ran VDESIGN30 0x00001835 VOP30 0x18181e3b INTSTS 0x00000001 SVSEN 0x00000005 v_hi 731250 uV v_lo 550000 uV
+<6>[    1.326354] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: CCI seg1 fuse RES11 OPP2..5 (1400..1255 MHz) FREQPCT30 0x7e8c ran VDESIGN30 0x00003a45 VOP30 0x1818404b INTSTS 0x00000001 SVSEN 0x00000005 v_hi 831250 uV v_lo 762500 uV
+<6>[    1.329789] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: CCI seg0 fuse RES10 OPP0..1 (1700..1540 MHz) FREQPCT30 0x9aaa ran VDESIGN30 0x0000494f VOP30 0x18184f55 INTSTS 0x00000001 SVSEN 0x00000005 v_hi 893750 uV v_lo 856250 uV
+<6>[    1.333273] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: CCI OPP00 1700 MHz pct 170: nominal 1000000 uV raw 0x4f  893750 uV +guard  893750 uV -> effective  893750 uV (-106250 uV)
+<6>[    1.336731] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: CCI OPP01 1540 MHz pct 154: nominal 1000000 uV raw 0x49  856250 uV +guard  856250 uV -> effective  856250 uV (-143750 uV)
+<6>[    1.340124] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: CCI OPP02 1400 MHz pct 140: nominal 1000000 uV raw 0x45  831250 uV +guard  831250 uV -> effective  831250 uV (-168750 uV)
+<6>[    1.343511] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: CCI OPP03 1322 MHz pct 133: nominal  968750 uV raw 0x40  800000 uV +guard  800000 uV -> effective  800000 uV (-168750 uV)
+<6>[    1.346979] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: CCI OPP04 1288 MHz pct 129: nominal  950000 uV raw 0x3d  781250 uV +guard  781250 uV -> effective  781250 uV (-168750 uV)
+<6>[    1.350424] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: CCI OPP05 1255 MHz pct 126: nominal  937500 uV raw 0x3a  762500 uV +guard  762500 uV -> effective  762500 uV (-175000 uV)
+<6>[    1.353853] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: CCI OPP06 1182 MHz pct 119: nominal  906250 uV raw 0x35  731250 uV +guard  731250 uV -> effective  731250 uV (-175000 uV)
+<6>[    1.357350] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: CCI OPP07 1092 MHz pct 110: nominal  868750 uV raw 0x32  712500 uV +guard  712500 uV -> effective  712500 uV (-156250 uV)
+<6>[    1.360792] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: CCI OPP08 1021 MHz pct 103: nominal  837500 uV raw 0x2f  693750 uV +guard  693750 uV -> effective  693750 uV (-143750 uV)
+<6>[    1.364317] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: CCI OPP09  949 MHz pct  95: nominal  812500 uV raw 0x2b  668750 uV +guard  668750 uV -> effective  668750 uV (-143750 uV)
+<6>[    1.367766] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: CCI OPP10  895 MHz pct  90: nominal  787500 uV raw 0x29  656250 uV +guard  656250 uV -> effective  656250 uV (-131250 uV)
+<6>[    1.371218] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: CCI OPP11  824 MHz pct  83: nominal  756250 uV raw 0x26  637500 uV +guard  637500 uV -> effective  637500 uV (-118750 uV)
+<6>[    1.374697] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: CCI OPP12  770 MHz pct  77: nominal  737500 uV raw 0x23  618750 uV +guard  618750 uV -> effective  618750 uV (-118750 uV)
+<6>[    1.378120] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: CCI OPP13  716 MHz pct  72: nominal  718750 uV raw 0x21  606250 uV +guard  606250 uV -> effective  606250 uV (-112500 uV)
+<6>[    1.381535] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: CCI OPP14  627 MHz pct  63: nominal  687500 uV raw 0x1d  581250 uV +guard  581250 uV -> effective  581250 uV (-106250 uV)
+<6>[    1.384949] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: CCI OPP15  520 MHz pct  52: nominal  650000 uV raw 0x18  550000 uV +guard  550000 uV -> effective  550000 uV (-100000 uV)
+<6>[    1.388315] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: result passes every check (eem=2): offered to the driver, which checks it again (its 'eem: APPLY' line)
+<4>[    1.391709] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: APPLIED: calibrated table (4 domains, largest drop 175000 uV) handed to MCUPM at INIT_PTBL
+<6>[    1.395147] mtk-mcupm-cpufreq 11bc00.cpufreq: mbox before start: send sta 0x00000000 recv sta 0x00000000
+<6>[    1.396990] mtk-mcupm-cpufreq 11bc00.cpufreq: MCUPM alive query: answer 00000001
+<6>[    1.399015] mtk-mcupm-cpufreq 11bc00.cpufreq: ipi 0 (0 0 0) ack 00000000 00000000 00000000 00000000
+<6>[    1.400946] mtk-mcupm-cpufreq 11bc00.cpufreq: ipi 10 (0 100000 100000) ack 00000000 0000000a 00000000 000186a0
+<6>[    1.404360] mtk-mcupm-cpufreq 11bc00.cpufreq: ipi 10 (1 65000 75000) ack 00000000 0000000a 00000001 0000fde8
+<6>[    1.406204] mtk-mcupm-cpufreq 11bc00.cpufreq: ipi 10 (2 65000 75000) ack 00000000 0000000a 00000002 0000fde8
+<6>[    1.407985] mtk-mcupm-cpufreq 11bc00.cpufreq: ipi 10 (3 100000 100000) ack 00000000 0000000a 00000003 000186a0
+<6>[    1.413567] mtk-mcupm-cpufreq 11bc00.cpufreq: ipi 1 (0 0 0) ack 00000000 00000001 00000000 00000000
+<6>[    1.416123] mtk-mcupm-cpufreq 11bc00.cpufreq: cluster 0: firmware at OPP 15 (500 MHz)
+<6>[    1.418501] mtk-mcupm-cpufreq 11bc00.cpufreq: cluster 1: firmware at OPP 15 (437 MHz)
+<6>[    1.420744] mtk-mcupm-cpufreq 11bc00.cpufreq: cluster 2: firmware at OPP 15 (659 MHz)
+<6>[    1.422834] mtk-mcupm-cpufreq 11bc00.cpufreq: csram guard 55aa55aa aa55aa55 tbl[0] 008507d0 data 55aa55aa sched_dis 1
+<6>[    1.426862] mtk-mcupm-cpufreq 11bc00.cpufreq: cluster 0: cur idx 15 req idx 15 ppm 0000000f onoff 00000000
+<6>[    1.428995] mtk-mcupm-cpufreq 11bc00.cpufreq: cluster 1: cur idx 15 req idx 15 ppm 0000000f onoff 00000000
+<6>[    1.431030] mtk-mcupm-cpufreq 11bc00.cpufreq: cluster 2: cur idx 15 req idx 15 ppm 0000000f onoff 00000000
+<6>[    1.433011] mtk-mcupm-cpufreq 11bc00.cpufreq: mbox after start: send sta 0x00000000 recv sta 0x00000000
+<6>[    1.452679] mtk-mcupm-cpufreq 11bc00.cpufreq: MCUPM CPU DVFS running
+<4>[    1.454533] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: firmware runs the CALIBRATED table (CSRAM equal to it after write, INIT_PTBL and DVFS_INIT); debugfs mtk-mcupm-cpufreq/eem_table
+<6>[    1.455868] mtk-mcupm-cpufreq 11bc00.cpufreq: eem: run-time bands running, stock-exact (raw +0; cold <= 18 C +8; hot >= 82 C +3; poll 1000 ms, 100 ms from 65 C; boot bands LL mid L mid B mid CCI mid)
+<6>[    1.464032] mtk-msdc 11240000.msdc: Got CD GPIO
+<6>[    1.469759] usbcore: registered new interface driver usbhid
+<6>[    1.470491] usbhid: USB HID core driver
+<3>[    1.471136] vmc: unsupportable voltage range: 3500000-3300000uV
+<6>[    1.476456] hw perfevents: enabled with armv8_pmuv3 PMU driver, 7 (0,8000003f) counters available
+<6>[    1.483700] NET: Registered PF_INET6 protocol family
+<6>[    1.484921] Segment Routing with IPv6
+<6>[    1.485588] In-situ OAM (IOAM) with IPv6
+<6>[    1.486151] NET: Registered PF_PACKET protocol family
+<5>[    1.486692] Key type dns_resolver registered
+<6>[    1.493285] registered taskstats version 1
+<5>[    1.493963] Loading compiled-in X.509 certificates
+<6>[    1.496308] Demotion targets for Node 0: null
+<6>[    1.500088] mtk-msdc 11240000.msdc: msdc probed
+<6>[    1.500861] rp4pro-mcupm: before: AP_READY 0x0 PWR_CTRL_EN 0x0 BUCK_MODE 0x0 ARMPLL_MODE 0x0 TASK_STA 0x1
+<6>[    1.502374] rp4pro-mcupm: wrote ARMPLL_MODE 2, BUCK_MODE 2, PWR_CTRL_EN 0x7, AP_READY 1 (TASK_STA was 1)
+<6>[    1.503095] rp4pro-mcupm: after: AP_READY 0x1 PWR_CTRL_EN 0x7 BUCK_MODE 0x2 ARMPLL_MODE 0x2 TASK_STA 0x3
+<6>[    1.540193] mediatek-drm mediatek-drm.7.auto: Adding component match for disp_ovl@14000000, comp_id:28
+<6>[    1.544402] mediatek-drm mediatek-drm.7.auto: Adding component match for disp_ovl@14001000, comp_id:31
+<6>[    1.545001] mediatek-drm mediatek-drm.7.auto: Adding component match for disp_ovl@14002000, comp_id:33
+<6>[    1.545506] mediatek-drm mediatek-drm.7.auto: Adding component match for disp_rdma@14003000, comp_id:53
+<6>[    1.545958] mediatek-drm mediatek-drm.7.auto: Adding component match for disp_rdma@14005000, comp_id:57
+<6>[    1.546381] mediatek-drm mediatek-drm.7.auto: Adding component match for disp_wdma@14006000, comp_id:65
+<6>[    1.546810] mediatek-drm mediatek-drm.7.auto: Adding component match for disp_color@14007000, comp_id:15
+<6>[    1.547213] mediatek-drm mediatek-drm.7.auto: Adding component match for disp_ccorr@14008000, comp_id:11
+<6>[    1.547577] mediatek-drm mediatek-drm.7.auto: Adding component match for disp_aal@14009000, comp_id:0
+<6>[    1.547944] mediatek-drm mediatek-drm.7.auto: Adding component match for disp_gamma@1400a000, comp_id:24
+<6>[    1.548295] mediatek-drm mediatek-drm.7.auto: Adding component match for disp_dither@1400b000, comp_id:18
+<6>[    1.548663] mediatek-drm mediatek-drm.7.auto: Adding component match for disp_postmask@1400d000, comp_id:72
+<6>[    1.548994] mediatek-drm mediatek-drm.7.auto: Adding component match for dsi@1400e000, comp_id:22
+<6>[    1.549890] mediatek-drm mediatek-drm.7.auto: Adding component match for dp_intf@14125000, comp_id:108
+<6>[    1.550186] mediatek-drm mediatek-drm.7.auto: Adding component match for dp_tx@14800000, comp_id:107
+<3>[    1.552218] [DISP][E]Cannot find disp pinctrl!
+<6>[    1.553176] mediatek-dp-intf 14125000.dp_intf: rp4pro: ovl2_2l gate on (hardware state before: on), kept on
+<6>[    1.554040] mediatek-dp-intf 14125000.dp_intf: rp4pro: rdma4 gate on (hardware state before: off), kept on
+<3>[    1.554431] [DISP][E]clk_apmixed_base clk_apmixed_base 0xffff80008379e000!!!
+<3>[    1.555674] [DISP][E]read ccorr_bit failed
+<3>[    1.556132] [DISP][E]read ccorr_number failed
+<3>[    1.556547] [DISP][E]read ccorr_linear failed
+<3>[    1.556880] [DISP][E]read ccorr_prim_force_linear failed
+<3>[    1.557660] [DISP][E]comp_id: 24, gamma_data_mode = 0
+<3>[    1.558004] [DISP][E]comp_id: 24, color_protect_lsb = 0
+<3>[    1.558334] [DISP][E]comp_id: 24, color_protect_red = 0
+<3>[    1.558631] [DISP][E]comp_id: 24, color_protect_green = 0
+<3>[    1.558894] [DISP][E]comp_id: 24, color_protect_blue = 0
+<3>[    1.559165] [DISP][E]comp_id: 24, color_protect_black = 0
+<3>[    1.559385] [DISP][E]comp_id: 24, color_protect_white = 0
+<5>[    1.560249] [disp_aal][ERR]mtk_disp_aal_probe:comp_id: 0, mtk_aal_support = 0
+<5>[    1.560565] [disp_aal][ERR]mtk_disp_aal_probe:comp_id: 0, mtk_dre30_support = 0
+<5>[    1.560913] [disp_aal][debug] dre30 is not support
+<3>[    1.562130] [DISP][E]comp_id: 18, pure_clr_det = 0
+<3>[    1.562461] [DISP][E]comp_id: 18, pure_clr_num = 0
+<3>[    1.562745] [DISP][E]comp_id: 18, get pure_clr error
+<6>[    1.565484] panel-retroid-rp4pro 1400e000.dsi.0: panel left on by the bootloader, adopted
+<6>[    1.566804] thermal_sys: No trip points found for thermistor-board id=0
+<6>[    1.567263] ntc-thermistor thermistor-board: Thermistor type: ncp03wf104 successfully probed.
+<6>[    1.569782] pwm-fan pwm-fan: rp4pro: duty = max(pwm1, cooling floor), pwm1 77 at boot, full until a thermal zone binds
+<5>[    1.574072] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+<5>[    1.575289] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+<5>[    1.575872] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+<4>[    1.576355] clk: Not disabling unused clocks
+<4>[    1.576751] PM: genpd: Not disabling unused power domains
+<6>[    1.577629] Freeing unused kernel memory: 4288K
+<4>[    1.578335] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
+<6>[    1.578853] cfg80211: failed to load regulatory.db
+<6>[    1.604418] Run /init as init process
+<7>[    1.606677]   with arguments:
+<7>[    1.607211]     /init
+<7>[    1.607640]   with environment:
+<7>[    1.607988]     HOME=/
+<7>[    1.608325]     TERM=linux
+<7>[    1.608693]     rp4pro=firstboot37c
+<12>[    1.644986] [rp4-m2] initramfs started, kernel 7.3.4-rp4-m2
+<6>[    1.669387] configfs-gadget.rp4 gadget.0: HOST MAC 02:52:50:34:00:02
+<6>[    1.670179] configfs-gadget.rp4 gadget.0: MAC 02:52:50:34:00:01
+<6>[    1.670786] mtu3 11201000.usb: gadget (high-speed) pullup D+
+<12>[    1.675141] [rp4-m2] USB gadget up on 11201000.usb: ttyGS0 + usb0
+<4>[    1.753540] mmc0: host does not support reading read-only switch, assuming write-enable
+<6>[    1.767527] mmc0: Host Software Queue enabled
+<6>[    1.770448] mmc0: new UHS-I speed DDR50 SDXC card at address aaaa
+<6>[    1.781277] mmcblk0: mmc0:aaaa SR64G 59.5 GiB
+<6>[    1.795883]  mmcblk0: p1 p2
+<12>[    2.286340] [rp4-m2] rp4root=mmcblk0p2 RP4BOOT=mmcblk0p1
+<4>[    2.292529] FAT-fs (mmcblk0p1): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+<4>[    2.294873] vfat filesystem being mounted at /mnt/boot supports timestamps until 2107-12-31 (0x10391447e)
+<6>[    2.369782] EXT4-fs (mmcblk0p2): recovery complete
+<6>[    2.375235] EXT4-fs (mmcblk0p2): mounted filesystem f7c551cf-2dc4-4e38-85b6-1b67fa0f0668 r/w with ordered data mode. Quota mode: none.
+<12>[    2.400412] [rp4-m2] switching to /dev/mmcblk0p2
+<6>[    2.528420] rp4pro-mcupm: MCUPM ready: TASK_STA 0x3, 1 s after the handshake
+<6>[    2.594700] mtk-logstore: [mtk-fb] cleared LK overlay buffer 0x7e7a0000 (4002000 bytes)
+<30>[    2.690517] systemd[1]: System time was further ahead than 15y after timestamp on /var/lib/systemd/timesync/clock, clock reset to Fri 2026-12-11 02:56:35 GMT
+<30>[    2.944588] systemd[1]: systemd 262.2-1-arch running in system mode (+PAM +AUDIT -SELINUX +APPARMOR -IMA +IPE +SMACK +SECCOMP +GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK -BTF +XKBCOMMON +UTMP +LIBARCHIVE)
+<30>[    2.960648] systemd[1]: Detected architecture arm64.
+<30>[    2.998424] systemd[1]: Hostname set to <rp4pro>.
+<30>[    3.208942] systemd[1]: bpf-restrict-fs: BPF LSM hook not enabled in the kernel, BPF LSM not supported.
+<30>[    3.567649] systemd[1]: Queued start job for default target Graphical Interface.
+<30>[    3.584660] systemd[1]: Created slice Slice /system/dirmngr.
+<30>[    3.588045] systemd[1]: Created slice Slice /system/getty.
+<30>[    3.595226] systemd[1]: Created slice Slice /system/gpg-agent.
+<30>[    3.597757] systemd[1]: Created slice Slice /system/gpg-agent-browser.
+<30>[    3.600077] systemd[1]: Created slice Slice /system/gpg-agent-extra.
+<30>[    3.605848] systemd[1]: Created slice Slice /system/gpg-agent-ssh.
+<30>[    3.609671] systemd[1]: Created slice Slice /system/keyboxd.
+<30>[    3.611465] systemd[1]: Created slice Slice /system/modprobe.
+<30>[    3.615416] systemd[1]: Created slice Slice /system/serial-getty.
+<30>[    3.618190] systemd[1]: Created slice User and Session Slice.
+<30>[    3.619378] systemd[1]: Started Dispatch Password Requests to Console Directory Watch.
+<30>[    3.621552] systemd[1]: Started Forward Password Requests to Wall Directory Watch.
+<30>[    3.623768] systemd[1]: Arbitrary Executable File Formats File System Automount Point skipped, unmet condition check ConditionPathExists=/proc/sys/fs/binfmt_misc
+<30>[    3.624765] systemd[1]: Expecting device /dev/disk/by-label/RP4BOOT...
+<30>[    3.625794] systemd[1]: Expecting device /dev/ttyGS0...
+<30>[    3.626761] systemd[1]: Reached target Local dm-clone Devices.
+<30>[    3.627715] systemd[1]: Reached target Image Downloads.
+<30>[    3.630576] systemd[1]: Reached target Local Integrity Protected Volumes.
+<30>[    3.633979] systemd[1]: Reached target Path Units.
+<30>[    3.635031] systemd[1]: Reached target Remote File Systems.
+<30>[    3.635974] systemd[1]: Reached target Slice Units.
+<30>[    3.639239] systemd[1]: Reached target Swaps.
+<30>[    3.640202] systemd[1]: Reached target Local Verity Protected Volumes.
+<30>[    3.641297] systemd[1]: Listening on Device-mapper event daemon FIFOs.
+<30>[    3.644116] systemd[1]: Listening on Query the User Interactively for a Password.
+<30>[    3.648830] systemd[1]: Listening on Process Core Dump Socket.
+<30>[    3.652829] systemd[1]: Listening on Credential Encryption/Decryption.
+<30>[    3.656482] systemd[1]: Listening on Disk Encryption Enrollment Service Socket.
+<30>[    3.660251] systemd[1]: Listening on Factory Reset Management.
+<30>[    3.661739] systemd[1]: Listening on Hostname Service Socket.
+<30>[    3.663198] systemd[1]: Listening on Journal Socket (/dev/log).
+<30>[    3.664695] systemd[1]: Listening on Journal Sockets.
+<30>[    3.667716] systemd[1]: Listening on Console Output Muting Service Socket.
+<30>[    3.669320] systemd[1]: Listening on Network Management Metrics Varlink Socket.
+<30>[    3.672088] systemd[1]: Listening on Network Management Varlink Socket.
+<30>[    3.674270] systemd[1]: Listening on Network Management Netlink Socket.
+<30>[    3.675783] systemd[1]: TPM PCR Measurements skipped, unmet condition check ConditionSecurity=measured-os
+<30>[    3.676518] systemd[1]: Make TPM PCR Policy skipped, unmet condition check ConditionSecurity=measured-uki
+<30>[    3.678474] systemd[1]: Listening on Disk Repartitioning Service Socket.
+<30>[    3.680228] systemd[1]: Listening on Resolve Monitor Varlink Socket.
+<30>[    3.681967] systemd[1]: Listening on Resolve Service Varlink Socket.
+<30>[    3.684623] systemd[1]: Listening on Simple Block Device Backed Storage Provider.
+<30>[    3.687244] systemd[1]: Listening on Simple File System Backed Storage Provider.
+<30>[    3.689751] systemd[1]: Listening on System Install Tool.
+<30>[    3.692459] systemd[1]: Listening on System Updates.
+<30>[    3.694669] systemd[1]: Listening on udev Kernel Socket.
+<30>[    3.696089] systemd[1]: Listening on udev Varlink Socket.
+<30>[    3.697615] systemd[1]: Listening on User Database Manager Socket.
+<30>[    3.701335] systemd[1]: Mounting Huge Pages File System...
+<30>[    3.706022] systemd[1]: Mounting POSIX Message Queue File System...
+<30>[    3.710473] systemd[1]: Mounting Kernel Debug File System...
+<30>[    3.712154] systemd[1]: Kernel Trace File System skipped, unmet condition check ConditionPathExists=/sys/kernel/tracing
+<30>[    3.715592] systemd[1]: tmp.mount: x-systemd.graceful-option=usrquota specified, but option is not available, suppressing.
+<30>[    3.745310] systemd[1]: Mounting Temporary Directory /tmp...
+<30>[    3.748393] systemd[1]: Starting Create List of Static Device Nodes...
+<30>[    3.750223] systemd[1]: Load Kernel Module configfs skipped, unmet condition check ConditionKernelModuleLoaded=!configfs
+<30>[    3.752878] systemd[1]: Mounting Kernel Configuration File System...
+<30>[    3.754634] systemd[1]: Load Kernel Module drm skipped, unmet condition check ConditionKernelModuleLoaded=!drm
+<30>[    3.757629] systemd[1]: Starting Load Kernel Module fuse...
+<30>[    3.759551] systemd[1]: File System Check on Root Device skipped, unmet condition check ConditionPathIsReadWrite=!/
+<30>[    3.761331] systemd[1]: Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+<30>[    3.769884] systemd[1]: Starting Journal Service...
+<30>[    3.777265] systemd[1]: Load Kernel Modules skipped, no trigger condition checks were met.
+<30>[    3.779787] systemd[1]: Starting Generate Network Units from Kernel Command Line...
+<30>[    3.782210] systemd[1]: TPM PCR Machine ID Measurement skipped, unmet condition check ConditionSecurity=measured-os
+<30>[    3.784478] systemd[1]: TPM PCR OS Separator skipped, unmet condition check ConditionSecurity=measured-os
+<30>[    3.786891] systemd[1]: Starting Remount Root and Kernel File Systems...
+<30>[    3.791410] systemd[1]: Starting Apply Kernel Variables...
+<30>[    3.793406] systemd[1]: Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-os
+<30>[    3.794549] systemd[1]: TPM PCR NvPCR Initialization Separator skipped, unmet condition check ConditionPathExists=/etc/initrd-release
+<30>[    3.796521] systemd[1]: Reached target Local Encrypted Volumes.
+<30>[    3.798703] systemd[1]: TPM NvPCR Product ID Measurement skipped, unmet condition check ConditionSecurity=measured-os
+<30>[    3.801737] systemd[1]: Starting Load udev Rules from Credentials...
+<30>[    3.805159] systemd[1]: Starting Coldplug All udev Devices...
+<30>[    3.811790] systemd[1]: Mounted Huge Pages File System.
+<30>[    3.814656] systemd[1]: Mounted POSIX Message Queue File System.
+<30>[    3.816659] systemd[1]: Mounted Kernel Debug File System.
+<30>[    3.818633] systemd[1]: Mounted Temporary Directory /tmp.
+<30>[    3.820877] systemd[1]: Finished Create List of Static Device Nodes.
+<6>[    3.902999] retroid-pocket-gamepad serial0-0: left stick center (0,0) -> (-67,39)
+<6>[    3.914712] fuse: init (API version 7.46)
+<46>[    3.923846] systemd-journald[260]: Collecting audit messages is disabled.
+<5>[    3.932424] random: crng init done
+<30>[    3.940707] systemd[1]: Mounted Kernel Configuration File System.
+<30>[    3.942516] systemd[1]: modprobe@fuse.service: Deactivated successfully.
+<30>[    3.943346] systemd[1]: Finished Load Kernel Module fuse.
+<30>[    3.945238] systemd[1]: Finished Generate Network Units from Kernel Command Line.
+<30>[    3.947327] systemd[1]: Reached target Preparation for Network.
+<30>[    3.948768] systemd[1]: Listening on Network Management Resolve Hook Socket.
+<30>[    3.951085] systemd[1]: Mounting FUSE Control File System...
+<30>[    3.953740] systemd[1]: Starting Create Static Device Nodes in /dev gracefully...
+<30>[    3.957600] systemd[1]: Finished Load udev Rules from Credentials.
+<30>[    3.961393] systemd[1]: Finished Apply Kernel Variables.
+<30>[    3.993504] systemd[1]: Mounted FUSE Control File System.
+<30>[    3.997227] systemd[1]: Started Journal Service.
+<6>[    4.028522] EXT4-fs (mmcblk0p2): re-mounted f7c551cf-2dc4-4e38-85b6-1b67fa0f0668.
+<46>[    4.079057] systemd-journald[260]: Received client request to flush runtime journal.
+<44>[    4.088621] systemd-journald[260]: File /var/log/journal/ee3a3bc31c3f4dcabf5ab332ec9b7fc1/system.journal corrupted or uncleanly shut down, renaming and replacing: Device or resource busy
+<6>[    4.539733] EXT4-fs (mmcblk0p2): resizing filesystem from 15460352 to 15460352 blocks
+<4>[    5.002962] FAT-fs (mmcblk0p1): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+<3>[    5.127757] of_clk_hw_onecell_get: invalid index 112
+<3>[    5.128492] mtk_uart_apdma 11000a80.dma-controller: No clock specified
+<3>[    5.130613] mtk_uart_apdma 11000a80.dma-controller: probe with driver mtk_uart_apdma failed with error -2
+<6>[    5.331036] Hynitron-TS 0-001a: cst3xx firmware version 0x01000003
+<6>[    5.334154] panfrost 13000000.mali: GPU rails before: vgpu on 750000 uV, vsram on 750000 uV
+<6>[    5.335965] panfrost 13000000.mali: GPU rails on: vgpu 750000 uV, vsram 750000 uV
+<6>[    5.339876] input: Hynitron cst3xx Touchscreen as /devices/platform/11015000.i2c0/i2c-0/0-001a/input/input3
+<6>[    5.757793] panfrost 13000000.mali: using only 1st core group (0 cores from 0)
+<6>[    5.758516] panfrost 13000000.mali: clock rate = 349999848
+<6>[    5.759253] panfrost 13000000.mali: bus_clock rate = 349999848
+<6>[    5.759942] panfrost 13000000.mali: chopin MFG AXI/CG configured, timestamp 0x3
+<6>[    5.762377] panfrost 13000000.mali: GPU DVFS: vgpu 600000 uV, vsram 750000 uV
+<6>[    5.766613] panfrost 13000000.mali: mali-g77 id 0x9080 major 0x0 minor 0x1 status 0x1
+<6>[    5.767373] panfrost 13000000.mali: features: 00000000,000019f7, issues: 00000003,80000400
+<6>[    5.768053] panfrost 13000000.mali: Features: L2:0x07120206 Shader:0x00000000 Tiler:0x00000809 Mem:0x301 MMU:0x00002830 AS:0xff JS:0x7
+<6>[    5.769208] panfrost 13000000.mali: shader_present=0x660067 l2_present=0x1
+<6>[    5.770635] rp4pro-adc-battery battery-monitor: fuel gauge: CAR 0x00092f6c NTER 17219 I -892334 uA
+<6>[    5.770949] panfrost 13000000.mali: [drm] Using Transparent Hugepage
+<6>[    5.771338] rp4pro-adc-battery battery-monitor: 4239 mV avg, estimate 88%, external power, charger MT6360 (read only), gauge MT6359 (latch only)
+<6>[    5.772111] [drm] Initialized panfrost 1.6.0 for 13000000.mali on minor 1
+<6>[    5.853560] mt6359-sound mt6359-sound: mt6359_parse_dt() failed to read dmic-mode, use default (0)
+<4>[    5.898702] pmic-codec-accdet mt6359-accdet: accdet caps=125
+<6>[    5.908196] mt8192-audio 11210000.syscon:audio-controller: no reserved memory found, pre-allocating buffers instead
+<6>[    5.912976] mt8192-audio 11210000.syscon:audio-controller: mt8192_dai_pcm_register()
+<6>[    5.915458] mt8192-audio 11210000.syscon:audio-controller: mtk_afe_combine_sub_dai(), num of dai 39
+<4>[    6.947872] aw87390 4-005a: Direct firmware load for aw87390_acf.bin failed with error -2
+<3>[    6.948247] aw87390 4-005a: error -ENOENT: load [aw87390_acf.bin] failed!
+<3>[    6.948466] aw87390 4-005a: error -ENOENT: aw87390_request_firmware_file failed
+<3>[    6.948690] aw87390 4-005a: ASoC error (-2): at snd_soc_component_probe() on aw87390.4-005a
+<3>[    6.948974] mt6893_rp4pro sound: ASoC: failed to probe aux component -2
+<3>[    6.954167] mt6893_rp4pro sound: error -ENOENT: Cannot register card
+<3>[    6.954716] mt6893_rp4pro sound: probe with driver mt6893_rp4pro failed with error -2
+<6>[   15.842929] rp4pro-adc-battery battery-monitor: gauge anchor: boot OCV, OCV 4261 mV (97.08%), charge 4854000 uAh
+<4>[   31.712451] regulator: Not disabling unused regulators
+<6>[   61.920433] rp4pro-mcupm: gate: AP_READY 0x1 PWR_CTRL_EN 0x7 BUCK_MODE 0x2 ARMPLL_MODE 0x2 TASK_STA 0x3
+<6>[   61.928446] rp4pro-mcupm: cpuidle: enabled cpuoff/clusteroff/mcusysoff: 24 states on 8 CPUs (s2idle state left as it was)
+<6>[   61.928916] rp4pro-mcupm: s2idle: suspend-to-idle uses the s2idle (SPM) state from now on, runtime idle does not (s2idle_spm=1)
+<6>[   75.825973] platform 14000000.disp_ovl: Adding to iommu group 0
+<6>[   75.826228] platform 14001000.disp_ovl: Adding to iommu group 0
+<6>[   75.826450] platform 14002000.disp_ovl: Adding to iommu group 0
+<6>[   75.826634] platform 14003000.disp_rdma: Adding to iommu group 0
+<6>[   75.826847] platform 14005000.disp_rdma: Adding to iommu group 0
+<6>[   75.827048] platform 14006000.disp_wdma: Adding to iommu group 0
+<6>[   75.827263] platform 1400d000.disp_postmask: Adding to iommu group 0
+<3>[   75.829716] mtk-iommu 1411a000.m4u: probe with driver mtk-iommu failed with error -22
+<6>[  128.088804] platform 14000000.disp_ovl: Adding to iommu group 0
+<6>[  128.089094] platform 14001000.disp_ovl: Adding to iommu group 0
+<6>[  128.089195] platform 14002000.disp_ovl: Adding to iommu group 0
+<6>[  128.089323] platform 14003000.disp_rdma: Adding to iommu group 0
+<6>[  128.089423] platform 14005000.disp_rdma: Adding to iommu group 0
+<6>[  128.089545] platform 14006000.disp_wdma: Adding to iommu group 0
+<6>[  128.089645] platform 1400d000.disp_postmask: Adding to iommu group 0
+<6>[  128.091247] mtk-iommu 1411a000.m4u: RP4DBG iommu_device_register: -22
+<3>[  128.092184] mtk-iommu 1411a000.m4u: probe with driver mtk-iommu failed with error -22
+<6>[  209.176662] platform 14000000.disp_ovl: Adding to iommu group 0
+<6>[  209.179774] platform 14001000.disp_ovl: Adding to iommu group 0
+<6>[  209.181039] platform 14002000.disp_ovl: Adding to iommu group 0
+<6>[  209.181909] platform 14003000.disp_rdma: Adding to iommu group 0
+<6>[  209.182759] platform 14005000.disp_rdma: Adding to iommu group 0
+<6>[  209.183589] platform 14006000.disp_wdma: Adding to iommu group 0
+<6>[  209.184230] platform 1400d000.disp_postmask: Adding to iommu group 0
+<6>[  209.185482] mtk-iommu 1411a000.m4u: RP4DBG iommu_device_register: -22
+<3>[  209.186192] mtk-iommu 1411a000.m4u: probe with driver mtk-iommu failed with error -22
+<6>[  248.701323] platform 14000000.disp_ovl: Adding to iommu group 0
+<6>[  248.703046] platform 14001000.disp_ovl: Adding to iommu group 0
+<6>[  248.705287] platform 14002000.disp_ovl: Adding to iommu group 0
+<6>[  248.706338] platform 14003000.disp_rdma: Adding to iommu group 0
+<6>[  248.707249] platform 14005000.disp_rdma: Adding to iommu group 0
+<6>[  248.708073] platform 14006000.disp_wdma: Adding to iommu group 0
+<6>[  248.708887] platform 1400d000.disp_postmask: Adding to iommu group 0
+<6>[  248.709885] platform 17020000.venc: M4U larb7 not present, not translating
+<6>[  248.710581] platform 17030000.jpgenc: M4U larb7 not present, not translating
+<6>[  248.711259] platform 1b100000.dvs: M4U larb19 not present, not translating
+<6>[  248.711959] platform 1b100000.dvp: M4U larb19 not present, not translating
+<6>[  248.712637] platform 17830000.jpgenc: M4U larb8 not present, not translating
+<6>[  248.713354] platform 16000000.vcu: M4U larb4 not present, not translating
+<6>[  248.714054] platform 1602f000.vdec: M4U larb4 not present, not translating
+<6>[  248.715081] platform 14000000.disp_ovl: RP4DBG domain_alloc_paging: ffff0000c0120c00
+<1>[  248.716120] Unable to handle kernel NULL pointer dereference at virtual address 0000000000000010
+<1>[  248.716860] Mem abort info:
+<1>[  248.717489]   ESR = 0x0000000096000004
+<1>[  248.718008]   EC = 0x25: DABT (current EL), IL = 32 bits
+<1>[  248.718552]   SET = 0, FnV = 0
+<1>[  248.719067]   EA = 0, S1PTW = 0
+<1>[  248.719557]   FSC = 0x04: level 0 translation fault
+<1>[  248.720079] Data abort info:
+<1>[  248.720575]   ISV = 0, ISS = 0x00000004, ISS2 = 0x00000000
+<1>[  248.721089]   CM = 0, WnR = 0, TnD = 0, TagAccess = 0
+<1>[  248.721622]   GCS = 0, Overlay = 0, DirtyBit = 0
+<1>[  248.722119] user pgtable: 4k pages, 48-bit VAs, pgdp=0000000102e44000
+<1>[  248.722652] [0000000000000010] pgd=0000000000000000, p4d=0000000000000000
+<0>[  248.723144] Internal error: Oops: 0000000096000004 [#1]  SMP
+<4>[  248.727180] Modules linked in: mtk_iommu(+) mtk_smi mt6893_rp4pro snd_soc_mt8192_afe mt6359_accdet snd_soc_mt6359 snd_soc_aw87390 snd_soc_mtk_common snd_soc_aw88395_lib snd_soc_core snd_pcm_dmaengine snd_compress rp4pro_battery panfrost snd_pcm hynitron_cstxxx snd_timer snd gpu_sched mtk_uart_apdma soundcore fuse [last unloaded: mtk_iommu]
+<4>[  248.733381] CPU: 7 UID: 0 PID: 872 Comm: modprobe Not tainted 7.3.4-rp4-m2 #4 PREEMPT 
+<4>[  248.734988] Hardware name: MT8797Z/CNZA (DT)
+<4>[  248.736182] pstate: 20400005 (nzCv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+<4>[  248.737745] pc : mtk_iommu_iova_to_phys+0x18/0x54 [mtk_iommu]
+<4>[  248.739202] lr : iommu_create_device_direct_mappings+0x13c/0x27c
+<4>[  248.740666] sp : ffff800085e1b500
+<4>[  248.741851] x29: ffff800085e1b500 x28: 000000007effe000 x27: 000000007e3b0000
+<4>[  248.743493] x26: ffff0000cbbb4500 x25: ffff800085e1b528 x24: 0000000000001000
+<4>[  248.745188] x23: ffff0000cbaf98c0 x22: 0000000000000000 x21: ffff0000c0120c78
+<4>[  248.746853] x20: ffff0000c0120c78 x19: ffff0000c0120c78 x18: 0000000000000000
+<4>[  248.748473] x17: 3030303066666666 x16: 203a676e69676170 x15: 0000000000000004
+<4>[  248.750155] x14: 000000000000000c x13: 0000000000000010 x12: ffff0000c1936400
+<4>[  248.751786] x11: 0000000248000000 x10: fffffffffffff000 x9 : 000000007effefff
+<4>[  248.753491] x8 : ffff80007b072a18 x7 : 0000000000000000 x6 : 0000000000000003
+<4>[  248.755200] x5 : 13481a1e1a110000 x4 : 0000000000000000 x3 : 0000000000000000
+<4>[  248.756866] x2 : ffffffffffffffc0 x1 : 000000007e3b0000 x0 : 0000000000000000
+<4>[  248.758536] Call trace:
+<4>[  248.759547]  mtk_iommu_iova_to_phys+0x18/0x54 [mtk_iommu] (P)
+<4>[  248.761047]  iommu_create_device_direct_mappings+0x13c/0x27c
+<4>[  248.762495]  iommu_setup_default_domain+0x2f0/0x638
+<4>[  248.763861]  iommu_device_register+0x120/0x200
+<4>[  248.765173]  mtk_iommu_probe+0x420/0x4bc [mtk_iommu]
+<4>[  248.766538]  platform_probe+0x5c/0x9c
+<4>[  248.767753]  really_probe+0x144/0x2e8
+<4>[  248.768931]  __driver_probe_device+0xb0/0x130
+<4>[  248.770239]  driver_probe_device+0x3c/0x1ec
+<4>[  248.771467]  __driver_attach+0xe4/0x1cc
+<4>[  248.772642]  bus_for_each_dev+0xec/0x144
+<4>[  248.773874]  driver_attach+0x24/0x30
+<4>[  248.774981]  bus_add_driver+0x148/0x268
+<4>[  248.776087]  driver_register+0x68/0x100
+<4>[  248.777218]  __platform_driver_register+0x24/0x30
+<4>[  248.778375]  init_module+0x28/0xfdc [mtk_iommu]
+<4>[  248.779473]  do_one_initcall+0xdc/0x200
+<4>[  248.780501]  do_init_module+0x58/0x2c4
+<4>[  248.781477]  load_module+0x17e4/0x1968
+<4>[  248.782431]  __arm64_sys_finit_module+0x230/0x31c
+<4>[  248.783533]  invoke_syscall+0x48/0xf4
+<4>[  248.784460]  el0_svc_common+0x8c/0xd4
+<4>[  248.785385]  do_el0_svc+0x1c/0x28
+<4>[  248.786293]  el0_svc+0x3c/0x94
+<4>[  248.787130]  el0t_64_sync_handler+0x68/0xdc
+<4>[  248.788107]  el0t_64_sync+0x198/0x19c
+<0>[  248.789046] Code: f9000bf3 910003fd aa0003f3 f85f0000 (f9400808) 
+<4>[  248.790257] ---[ end trace 0000000000000000 ]---
+<3>[  248.811876] pstore: backend (ramoops) writing error (-28)
+<0>[  248.812356] Kernel panic - not syncing: Oops: Fatal exception
+<2>[  248.813757] SMP: stopping secondary CPUs
+<0>[  248.815476] Kernel Offset: disabled
+<0>[  248.816363] CPU features: 0x0,70000000,00700028,01180a02,0800e20b
+<0>[  248.8176
+ECC: No errors detected

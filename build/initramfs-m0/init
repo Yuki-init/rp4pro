@@ -1,0 +1,49 @@
+#!/bin/sh
+# RP4 Pro milestone-0 init: prove the kernel boots, give a shell over USB serial.
+# Never touches UFS (internal storage). Writes only to a microSD that opts in.
+/bin/busybox --install -s
+export PATH=/bin:/sbin:/usr/bin:/usr/sbin
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev
+mkdir -p /dev/pts /run /tmp
+mount -t devpts devpts /dev/pts
+mount -t tmpfs tmpfs /run
+mount -t pstore pstore /sys/fs/pstore 2>/dev/null
+
+say() { echo "[rp4-m0] $*" > /dev/kmsg; echo "[rp4-m0] $*" > /dev/tty0 2>/dev/null; }
+say "init started, kernel $(uname -r)"
+say "cmdline: $(cat /proc/cmdline)"
+
+# Optional log to microSD: only if the card's first partition has a file named
+# rp4-m0-log-here in its root (so a ROM card is never written to by accident).
+(
+  for i in $(seq 1 20); do [ -b /dev/mmcblk0p1 ] && break; sleep 1; done
+  if [ -b /dev/mmcblk0p1 ]; then
+    mkdir -p /mnt/sd
+    if mount -t vfat /dev/mmcblk0p1 /mnt/sd 2>/dev/null || mount -t exfat /dev/mmcblk0p1 /mnt/sd 2>/dev/null; then
+      if [ -f /mnt/sd/rp4-m0-log-here ]; then
+        sleep 20
+        dmesg > /mnt/sd/rp4-m0-dmesg.txt
+        { uname -a; cat /proc/cpuinfo | tail -4; ls /sys/class/udc /sys/class/drm /sys/class/input 2>&1; cat /proc/partitions; } > /mnt/sd/rp4-m0-info.txt
+        sync
+        say "wrote logs to microSD"
+      fi
+      umount /mnt/sd
+    fi
+  fi
+) &
+
+# USB serial shell: the built-in g_multi gadget provides /dev/ttyGS0 (a COM port on Windows).
+(
+  for i in $(seq 1 30); do [ -c /dev/ttyGS0 ] && break; sleep 1; done
+  if [ -c /dev/ttyGS0 ]; then
+    say "USB serial shell on ttyGS0"
+    while true; do setsid cttyhack sh -l </dev/ttyGS0 >/dev/ttyGS0 2>&1; sleep 1; done
+  else
+    say "no /dev/ttyGS0 (UDC: $(ls /sys/class/udc 2>&1))"
+  fi
+) &
+
+say "ready. Recovery: hold Power + Vol-Down for fastboot, then: fastboot set_active a"
+while true; do sleep 3600; done

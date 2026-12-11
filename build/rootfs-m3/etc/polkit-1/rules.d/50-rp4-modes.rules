@@ -1,0 +1,9 @@
+// Let alarm switch between handheld and desktop mode (start/stop/restart of these two units only).
+polkit.addRule(function(action, subject) {
+    if (action.id == "org.freedesktop.systemd1.manage-units" && subject.user == "alarm") {
+        var unit = action.lookup("unit");
+        if (unit == "rp4-handheld.service" || unit == "rp4-desktop.service") {
+            return polkit.Result.YES;
+        }
+    }
+});

@@ -1,0 +1,8 @@
+#!/bin/sh
+# Desktop power menu (waybar power button): fuzzel list, then act.
+c=$(printf '%s\n' "Handheld mode" "Reboot" "Power off" | fuzzel --dmenu --lines 3 --width 18 --prompt "⏻  ") || exit 0
+case "$c" in
+	"Handheld mode") systemctl start rp4-handheld ;;
+	"Reboot") systemctl reboot ;;
+	"Power off") systemctl poweroff ;;
+esac

@@ -1,0 +1,15 @@
+# Never publish: device backups (partition dumps, Wi-Fi passwords, nvdata), keys, built images, per-device data.
+/device-backup/
+/build/ssh/
+/build/out/
+*.img
+*.ext4
+*.tar.gz
+*.zip
+*.flac
+# proprietary firmware never belongs here (it is staged in rp4build/out/wifi-fw, audio-fw)
+*_hdr.bin
+WIFI_RAM_CODE*
+aw87*_acf.bin
+# compiled helpers (built from build/tools/*.c)
+/build/tools/rp4-padmouse

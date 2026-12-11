@@ -1,0 +1,12 @@
+#!/bin/sh
+# Desktop mode (M2b): Hyprland on the built-in panel (mirrored to micro-HDMI), as user alarm.
+# Started by rp4-desktop.service on tty1. Log: /tmp/rp4-desktop.log
+. /etc/profile.d/valkyrie-gl.sh
+export LIBSEAT_BACKEND=seatd
+export LANG=en_US.UTF-8
+# display = mediatek-drm (card1); GL/GBM through Valkyrie's kmsro (panfrost renders, allocations on card1)
+export AQ_DRM_DEVICES=/dev/dri/card1
+export XDG_CURRENT_DESKTOP=Hyprland XDG_SESSION_TYPE=wayland XDG_SESSION_DESKTOP=Hyprland
+cd "$HOME"
+# start-hyprland: Hyprland's watchdog launcher (do not exec Hyprland directly); args after -- go to Hyprland
+exec start-hyprland -- "$@"

@@ -1,0 +1,13 @@
+#!/bin/sh
+# Handheld mode (M2a): gamescope on the built-in panel (DSI-1) running ES-DE, as user alarm.
+# Started by rp4-handheld.service on tty1. Log: /tmp/rp4-handheld.log
+. /etc/profile.d/valkyrie-gl.sh
+export LIBSEAT_BACKEND=seatd
+# Valkyrie GL ships EGL only; GLX would fall back to system Mesa (zink). Make SDL use EGL under Xwayland.
+export SDL_VIDEO_X11_FORCE_EGL=1 SDL_VIDEO_FORCE_EGL=1
+# Panel is 750x1334 portrait, mounted sideways; frontend renders landscape.
+GS_OUT=${GS_OUT:--W 750 -H 1334}
+GS_GAME=${GS_GAME:--w 1334 -h 750}
+GS_EXTRA=${GS_EXTRA:-}
+cd "$HOME"
+exec gamescope --backend drm $GS_OUT $GS_GAME $GS_EXTRA -- es-de "$@"

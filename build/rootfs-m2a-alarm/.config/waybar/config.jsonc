@@ -1,0 +1,50 @@
+// RP4 Pro desktop bar (Hyprland, 1334x750 landscape). Styling: /etc/xdg/waybar/style.css.
+{
+    "height": 30,
+    "spacing": 4,
+    "modules-left": ["hyprland/workspaces"],
+    "modules-center": ["clock"],
+    "modules-right": ["pulseaudio", "bluetooth", "network", "cpu", "temperature", "battery", "tray", "custom/power"],
+
+    "hyprland/workspaces": { "on-click": "activate", "sort-by-number": true },
+    "clock": {
+        "format": "{:%a %d %b  %H:%M}",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+    },
+    "pulseaudio": {
+        "format": "{volume}% {icon}",
+        "format-bluetooth": "{volume}% {icon}",
+        "format-muted": "󰅶",
+        "format-icons": { "headphone": "", "headset": "󰂑", "default": ["", "", ""] },
+        "on-click": "foot --title=wiremix -e wiremix",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+    },
+    "bluetooth": {
+        "format": "",
+        "format-off": "󰂲",
+        "format-disabled": "󰂲",
+        "format-connected": " {num_connections}",
+        "tooltip-format": "{controller_alias} {controller_address}",
+        "tooltip-format-connected": "{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}",
+        "on-click": "foot --title=bluetui -e bluetui"
+    },
+    "network": {
+        "format-wifi": "{signalStrength}% ",
+        "format-ethernet": "󰊗",
+        "format-disconnected": "󰤭",
+        "tooltip-format-wifi": "{essid} {ipaddr}",
+        "interface": "wlan0",
+        "on-click": "foot --title=impala -e impala"
+    },
+    "cpu": { "format": "{usage}% ", "interval": 5 },
+    "temperature": { "critical-threshold": 80, "format": "{temperatureC}°C " },
+    "battery": {
+        "states": { "warning": 30, "critical": 15 },
+        "format": "{capacity}% {icon}",
+        "format-charging": "{capacity}% 󰂄",
+        "format-icons": ["", "", "", "", ""]
+    },
+    "tray": { "spacing": 8 },
+    "custom/power": { "format": "⏻", "tooltip": false, "on-click": "rp4-power-menu" }
+}

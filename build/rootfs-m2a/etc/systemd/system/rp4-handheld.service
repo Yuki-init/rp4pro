@@ -1,0 +1,25 @@
+[Unit]
+After=rp4-hdmi.service
+Conflicts=rp4-desktop.service
+Description=RP4 Pro handheld mode (gamescope + ES-DE)
+After=systemd-user-sessions.service seatd.service plymouth-quit-wait.service
+Wants=seatd.service
+Conflicts=getty@tty1.service
+After=getty@tty1.service
+
+[Service]
+User=alarm
+PAMName=login
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVHangup=yes
+StandardInput=tty
+StandardOutput=append:/tmp/rp4-handheld.log
+StandardError=inherit
+ExecCondition=/usr/local/bin/rp4-hdmi want-handheld
+ExecStart=/usr/local/bin/rp4-handheld-session
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=graphical.target
