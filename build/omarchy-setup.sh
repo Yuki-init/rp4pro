@@ -38,7 +38,7 @@ pacman -S --needed --noconfirm qt6-imageformats qt6-multimedia qtengine xdg-term
   xdg-user-dirs wl-clipboard slurp hyprpicker hyprsunset brightnessctl pamixer wtype gnome-themes-extra \
   woff2-font-awesome noto-fonts-emoji udisks2 gvfs-mtp gvfs-smb nss-mdns bash-completion starship zoxide eza fzf fd \
   bat ripgrep btop less man-db tldr nvim omarchy-nvim plain folio omaview lazygit tmux unzip dosfstools exfatprogs \
-  imagemagick ffmpegthumbnailer libvips python-gobject socat inetutils whois expac zram-generator \
+  imagemagick ffmpegthumbnailer libvips python-gobject socat inetutils whois expac \
   omarchy-power-profiles-daemon hyprland-preview-share-picker omarchy-screensaver omarchy-hyprland-titlebars \
   localsend google-chrome gst-plugin-pipewire pipewire-jack qrencode zbar tesseract tesseract-data-eng
 systemctl enable power-profiles-daemon avahi-daemon
