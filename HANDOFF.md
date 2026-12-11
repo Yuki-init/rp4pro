@@ -135,3 +135,8 @@ Desktop mode is the real Omarchy, installed selectively from its aarch64 repo: Q
 uwsm session, with GL still from Valkyrie. Wi-Fi now goes through NetworkManager with the iwd backend; usb0 stays on
 networkd. Handheld/desktop switching is tested both ways. Reproduce with build/omarchy-setup.sh. Details:
 notes/omarchy.md.
+
+## Open: no sound card (2026-12-11 evening)
+The speaker amps don't answer on I2C7, so there's no sound card. Not caused by the kernel, the Type-C stack, Android
+or a warm reboot. The battery was at 2% at the time; retest after charging. Details: notes/m3-audio.md.
+Backlight off with the panel disabled: kernel 4b8664c3d (build #15, running). Not yet confirmed with the monitor.

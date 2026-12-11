@@ -31,3 +31,21 @@ PlaybackMixerElem and sets Headset Volume 0,0. (User report: "peaks then goes do
   resume (-EACCES) until reboot.
 - Bluetooth: hci0 'Opcode 0x0c77 failed: -56' at boot (unsupported HCI command, harmless).
 - rtkit installed (PipeWire RT scheduling).
+
+## 2026-12-11 evening: speaker amps stopped answering (no sound card)
+- Symptom: `aw87390 4-0058/4-005a: aw87390_init read chipid error. ret = -6` at boot. `i2cdetect -y -r 4` (i2c7)
+  shows nothing at all. The card needs both amps (aux devs), so no card registers and the headphone jack is gone too.
+  Desktop shows only a dummy output.
+- Worked before the USB-C work (owner). The earliest boot whose log survives (16:48) already fails.
+- Ruled out:
+  - Kernel: the pre-USB-C m3 kernel #9 (boot-linux-m3-orig.img + its modules) fails the same way.
+  - Sound modules: old modules on the current kernel also fail.
+  - Type-C/charger drivers: unloading them, and a boot without them (modules-load disabled), also fail.
+  - State left by Android: Linux booted straight after Android, still failing.
+  - Warm-only state: a cold boot (poweroff, 10 s, power on) still fails.
+  - I2C7 pads: GPIO124/125 in mode 1, PU on, RSEL 3, EH 7, idle high.
+  - I2C7 clock gate: imp_iic_wrap_s bit 3 is ungated; clk_summary's "N" is misleading.
+- Open lead: the battery read 2% / 3.61 V at the time (20% earlier). Next: retest after charging, check the Android
+  speakers. Fallback idea: register the card without the amps so the headphones work.
+- Caution: a second i2cdetect on bus 4 after a /dev/mem poke hung in the kernel. LK panics on `fastboot boot`, which
+  falls back to Android slot a; recover with Settings > Run script > 10-reboot-to-linux-once.sh.
