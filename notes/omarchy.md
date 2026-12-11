@@ -76,3 +76,21 @@ build/tools/as-alarm (on the device in /root/as-alarm) runs a command as alarm i
   theme has tools artwork).
 - Hyprland/Omarchy: ~/.local/share/applications/rp4-handheld.desktop, "Handheld Mode (ES-DE)", in the app launcher.
 - Tested over SSH as alarm: handheld -> desktop -> handheld.
+
+## Kexec chainload toward linux-omarchy (2026-12-11)
+- boot_b initramfs (build/initramfs-m3/init, kexec_next) can kexec a kernel from the SD root: one-shot, armed by
+  RP4BOOT/rp4-kexec/arm, config /boot/rp4-kexec.conf (KERNEL, optional INITRD, DTB, CMDLINE). It writes
+  rp4-kexec/pending before the jump. Whatever boots next and finds it boots normally (last-pending, last-reached),
+  so a bad kernel costs at most one long-press. Without the arm file nothing changes.
+- kexec binary and libs come from the build container's kexec-tools (files.list).
+- Works (kernel #19, ff64f3d0, kexec into a copy of itself): screen, sound, Wi-Fi, BT, GPU, 8 CPUs.
+- Two kernel fixes were needed (kernel fork rp4-m4u):
+  - mtk_drm_shutdown leaves the display running when kexec_in_progress: the driver can only adopt a running pipe.
+    A clean shutdown gave a black screen and CMDQ timeouts.
+  - cmdq_shutdown stops every GCE thread on kexec. Without it, the display loops kept firing the GCE IRQ,
+    the next kernel's handler did not clear it (usage 0), and CPU0 soft-locked (panic, reboot).
+- A full-system `systemctl kexec` (Wi-Fi/GPU/audio loaded) hung hard before the fixes; not retested since.
+- Still to do: a cmdline marker (e.g. rp4.kexec=1) so the target can tell success from a fallback, then automatic
+  (not one-shot) mode with a systemd unit that confirms a good boot; then the linux-omarchy-rp4pro package.
+- The target kernel must keep the display/GCE assumptions above (it adopts the loader's running display) and the
+  UFS blacklist/RO lock.
