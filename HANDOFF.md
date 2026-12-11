@@ -123,3 +123,7 @@ stock vendor). Details: notes/m3-audio.md.
 rp4build/out/boot-linux-m3.img (sha 014989c7…): m2 + iwd crypto (AF_ALG skcipher/aead, keyctl DH, PKCS#8, MD4)
 + Landlock. Modules 7.3.4-rp4-m3 on the card. FLASHED to boot_b and running (rollback: m2 ca15a4ef…).
 Wi-Fi now on iwd (impala), pacman sandbox back on. USB-C DP work in progress: notes/m3-usbc-dp.md.
+Update: boot_b = boot-linux-m3.img bfc02679 (m3 + USB-C fixes; previous m3 kept as boot-linux-m3-orig.img
+014989c7, old modules on the device in /root/modules-m3-orig). Type-C stack loads at boot. USB-C dock: host
+mode (hub, Ethernet, card reader, keyboard) and full-screen DP video at 1080p WORK. Still open: direct USB-C
+monitor (no signal at 1440p), auto docked mode for USB-C DP (rp4-hdmi only watches micro-HDMI), the hang.

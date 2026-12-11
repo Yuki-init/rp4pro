@@ -1,5 +1,29 @@
 # USB-C DisplayPort (2026-12-11, in progress)
 
+## First picture: USB-C hub/dock (HDMI) (2026-12-11 evening)
+- Dock: PD partner (peripheral), DP alt mode SVID ff01, VDO 0x0c05 (pins C and D), reports
+  "multi-function preferred". RP4 is host + VBUS source. Hub (5 ports), card reader (sda/sdb), RTL8153
+  Ethernet (enu1u3, r8152) and a USB keyboard all enumerate: USB host mode through a dock works.
+- Pin D (Linux default because of the dock's preference): rp4pro-dpxbar has no pin D setting (stock RP4
+  capture only had pin C), crossbar stays at defaults (no DP lanes), AUX NACKs, training fails 6x and the
+  DPTX gives up.
+- `echo C > /sys/bus/typec/devices/port0-partner.0/displayport/pin_assignment` -> crossbar CONF 3 (stock
+  flip setting), then `echo disconnect/connect > /sys/devices/platform/14800000.dp_tx/rp4_dp`: DPCD 1.4,
+  sink count 1, EDID (1920x1080), HBR3 x2 training PASS, Output Video enable, DP-1 connected. PICTURE on
+  the monitor (ES-DE through gamescope).
+- But only the top-left ~70%: gamescope put its 1334x750 ES-DE buffer on a plane scaled to 1920x1080; the
+  mediatek_v2 plane check allowed scaling on every CRTC (MTK_DRM_OPT_RPO), the external path
+  (OVL -> RDMA4 -> DP_INTF) has no resizer, so it was scanned out 1:1.
+- Fixes (kernel bfc02679, flashed to boot_b, VERIFIED full screen on the dock, pin C chosen automatically,
+  training PASS first try): mtk_drm_plane.c allows scaling on CRTC 0 only; typec_displayport gets
+  `prefer_dp_only` (rootfs-m3/etc/modprobe.d/rp4-typec.conf sets it) so pin C is chosen over D (the USB
+  controller is USB 2.0 only, nothing lost). Type-C stack now loaded at boot
+  (rootfs-m3/etc/modules-load.d/rp4-typec.conf).
+- Reference for other pin assignments (not used): MediaTek pi3dpx1205a.c/.h, CONF 6/7 = USB3 + 2-lane DP
+  (normal/flipped), EQ bytes 25 25 35 25 / 25 35 25 25 (0x35 = the USB3 channel).
+- The direct USB-C monitor earlier ("no signal", pin C, 2560x1440) is NOT explained by the scaling bug
+  (that still gives a picture); difference to the dock: 2560x1440 mode and HBR2. Retest at 1080p.
+
 ## What works
 - Load order (not at boot; charger probe writes charger registers): mt6360_charger, tcpci_mt6360,
   typec_displayport. No module aliases, so nothing autoloads them. tcpci_mt6360 waits for the OTG VBUS regulator
