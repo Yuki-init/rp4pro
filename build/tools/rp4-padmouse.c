@@ -9,8 +9,8 @@
  *   A (south)       left click        B (east)   right click
  *   X (north)       Enter             Y (west)   toggle on-screen keyboard (SIGRTMIN to wvkbd)
  *   d-pad           arrow keys        L1 / R1    Super+Shift+Tab / Super+Tab (Hyprland binds)
- *   Select          Escape            Start      Super+R (launcher)
- *   Home            Super+C (close window)       L3         middle click
+ *   Select          Escape            Start      Super+Space (Omarchy menu)
+ *   Home            Super+W (close window)       L3         middle click
  *   L2 (held)       Super (modifier, for combos with d-pad / A)
  *
  * Build: cc -O2 -Wall -o rp4-padmouse rp4-padmouse.c -lm
@@ -88,7 +88,7 @@ static int find_pad(void)
 static int setup_uinput(void)
 {
 	static const int keys[] = { BTN_LEFT, BTN_RIGHT, BTN_MIDDLE, KEY_ENTER, KEY_ESC, KEY_UP,
-		KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_LEFTMETA, KEY_LEFTSHIFT, KEY_TAB, KEY_R, KEY_C };
+		KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_LEFTMETA, KEY_LEFTSHIFT, KEY_TAB, KEY_SPACE, KEY_W };
 	struct uinput_setup us = { .id = { .bustype = BUS_VIRTUAL, .vendor = 0x7270, .product = 0x0004 } };
 	int fd = open("/dev/uinput", O_WRONLY | O_NONBLOCK);
 
@@ -186,8 +186,8 @@ int main(void)
 						case BTN_DPAD_LEFT: key(KEY_LEFT, v); break;
 						case BTN_DPAD_RIGHT: key(KEY_RIGHT, v); break;
 						case BTN_WEST: if (v) osk_toggle(); break;
-						case BTN_START: if (v) combo((int[]){ KEY_LEFTMETA, KEY_R }, 2); break;
-						case BTN_MODE: if (v) combo((int[]){ KEY_LEFTMETA, KEY_C }, 2); break;
+						case BTN_START: if (v) combo((int[]){ KEY_LEFTMETA, KEY_SPACE }, 2); break;
+						case BTN_MODE: if (v) combo((int[]){ KEY_LEFTMETA, KEY_W }, 2); break;
 						case BTN_TR: if (v) combo((int[]){ KEY_LEFTMETA, KEY_TAB }, 2); break;
 						case BTN_TL: if (v) combo((int[]){ KEY_LEFTMETA, KEY_LEFTSHIFT, KEY_TAB }, 3); break;
 						}

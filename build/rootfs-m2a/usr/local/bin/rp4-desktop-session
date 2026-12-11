@@ -1,12 +1,8 @@
 #!/bin/sh
-# Desktop mode (M2b): Hyprland on the built-in panel (mirrored to micro-HDMI), as user alarm.
-# Started by rp4-desktop.service on tty1. Log: /tmp/rp4-desktop.log
-. /etc/profile.d/valkyrie-gl.sh
-export LIBSEAT_BACKEND=seatd
+# Desktop mode: Omarchy (Hyprland under uwsm, as Omarchy's own omarchy.desktop session) as user alarm.
+# Started by rp4-desktop.service on tty1 (the handheld/desktop mode switch stays ours, not greetd).
+# Log: /tmp/rp4-desktop.log. GPU/display environment: ~/.config/uwsm/env.d/50-rp4pro.
 export LANG=en_US.UTF-8
-# display = mediatek-drm (card1); GL/GBM through Valkyrie's kmsro (panfrost renders, allocations on card1)
-export AQ_DRM_DEVICES=/dev/dri/card1
-export XDG_CURRENT_DESKTOP=Hyprland XDG_SESSION_TYPE=wayland XDG_SESSION_DESKTOP=Hyprland
 cd "$HOME"
-# start-hyprland: Hyprland's watchdog launcher (do not exec Hyprland directly); args after -- go to Hyprland
-exec start-hyprland -- "$@"
+# Same command as /usr/share/omarchy/default/wayland-sessions/omarchy.desktop
+exec uwsm start -g -1 -e -D Hyprland hyprland.desktop

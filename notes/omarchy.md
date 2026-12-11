@@ -1,0 +1,58 @@
+# Desktop mode as Omarchy (2026-12-11)
+
+Desktop mode now runs the real Omarchy, installed selectively from Omarchy's aarch64 repo, rather than our own
+Hyprland/waybar/fuzzel setup. Handheld mode (gamescope + ES-DE) is unchanged.
+
+## What is installed
+- `[omarchy]` repo (https://pkgs.omarchy.org/edge/$arch) above [core], as on Omarchy aarch64. The omarchy-keyring
+  bootstrap: its own package signature needs the keyring, so the keyring files are extracted, `pacman-key --populate
+  omarchy` runs, the extracted files are deleted, and then the package is installed. Done in build/omarchy-setup.sh.
+- The `omarchy` package plus about 60 packages from install/omarchy-base.packages (list in build/omarchy-setup.sh). Left
+  out: docker/podman, libreoffice, CJK input methods, dev toolchains, cups, local AI, kmscon,
+  the Omarchy plymouth/splash/greetd setup.
+- greetd and plymouth come in as dependencies but stay **disabled**: rp4-desktop.service / rp4-handheld.service own
+  tty1, and rp4-hdmi / rp4-usbc switch between them.
+- Swaps: ttf-jetbrains-mono-nerd -> ttf-jetbrains-mono-nerd-basic, jack2 -> pipewire-jack.
+- omarchy-settings rewrites /etc/os-release (NAME=Omarchy) and /etc/nsswitch.conf (mdns_minimal through
+  nss-mdns + avahi). Its resolved drop-in turns resolved's own mDNS off, so avahi-daemon is enabled for rp4pro.local.
+- Its install hook printed "Temporary Omarchy sudo grants remain ...". Effect: no passwordless-sudo grants. Harmless.
+- Arch mesa from [omarchy] (26.3.1-3.1) still renders with llvmpipe on the G77, so GL keeps coming from
+  /opt/valkyrie-gl (see below).
+
+## Session
+- rp4-desktop-session runs `uwsm start -g -1 -e -D Hyprland hyprland.desktop`, the same command as Omarchy's
+  omarchy.desktop session.
+- uwsm does not read /etc/profile.d, so `~/.config/uwsm/env.d/50-rp4pro` sources valkyrie-gl.sh and sets
+  AQ_DRM_DEVICES=/dev/dri/card1 and LIBSEAT_BACKEND=seatd.
+  `omarchy-hyprland-software-rendering` writes no marker, which means hardware rendering.
+- Stopping rp4-desktop (the mode switch) stops the whole uwsm session: Hyprland, quickshell, padmouse and wvkbd.
+  Tested in both directions: desktop -> handheld -> desktop.
+
+## Per-user files (build/rootfs-omarchy-alarm, laid over /etc/skel)
+- hypr/monitors.lua: DSI-1 750x1334@60, transform 3. DP-1 and others use Omarchy's auto setting or the monitor panel.
+- hypr/input.lua: touchdevice transform 3, mapped to DSI-1.
+- hypr/autostart.lua: rp4-padmouse and wvkbd, via o.launch_on_start.
+- The old configs are kept in ~alarm/.config-pre-omarchy.
+- Theme: `install/user/theme.sh`, run as alarm inside the session, sets Tokyo Night. It needs qt6-imageformats for the
+  .webp wallpapers; without it the background is black.
+- First-run's "enable user systemd units" step fails because bt-agent, owed and fcitx5 aren't installed. Harmless; it
+  retries at each login.
+
+## Gamepad (rp4-padmouse) to Omarchy keys
+- Start: Super+Space (Omarchy menu).
+- Home: Super+W (close window).
+- R1 / L1: Super+Tab / Super+Shift+Tab (next / previous workspace).
+- Y: on-screen keyboard.
+- L2 held: Super.
+
+## Networking: NetworkManager with the iwd backend
+- /etc/NetworkManager/conf.d/10-rp4pro.conf: wifi.backend=iwd. usb0 and p2p0 are unmanaged.
+- systemd-networkd keeps only 20-usb0.network (USB gadget link, SSH at 10.55.0.1). 25-wlan0/en/eth moved to
+  /root/networkd-pre-nm on the device.
+- NM picked up iwd's saved network by itself, and DHCP gave the same IP (192.168.1.204).
+- Switching remotely over Wi-Fi: /root/nm-switch.sh, which arms a rollback timer that undoes the change after 180 s
+  unless /root/nm-ok exists.
+
+## Debug helper
+build/tools/as-alarm (on the device in /root/as-alarm) runs a command as alarm inside the live Hyprland session:
+`/root/as-alarm "omarchy restart shell"`, `/root/as-alarm "grim -o DSI-1 /tmp/s.png"`.

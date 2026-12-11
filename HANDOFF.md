@@ -129,3 +129,9 @@ mode (hub, Ethernet, card reader, keyboard) and full-screen DP video at 1080p WO
 follows USB-C DP (rp4-usbc.service = `rp4-hdmi usbc`, DRM uevents on DP-1). The "userspace hang" was
 agetty on ttyGS0 holding the /dev/console flock (fixed: getty disabled), see notes/m3-usbc-dp.md.
 Direct USB-C monitor works at 2560x1440@60 (boot_b = 133eda7c). Still open: PD charging/passthrough.
+
+## Desktop = Omarchy (2026-12-11)
+Desktop mode is the real Omarchy, installed selectively from its aarch64 repo: Quickshell shell, Tokyo Night theme,
+uwsm session, with GL still from Valkyrie. Wi-Fi now goes through NetworkManager with the iwd backend; usb0 stays on
+networkd. Handheld/desktop switching is tested both ways. Reproduce with build/omarchy-setup.sh. Details:
+notes/omarchy.md.
