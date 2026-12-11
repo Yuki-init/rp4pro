@@ -1,0 +1,12 @@
+#!/bin/sh
+# Switch between handheld mode (gamescope + ES-DE) and desktop mode (Omarchy / Hyprland).
+# Usage: rp4-mode desktop | handheld | status
+# Called from ES-DE (~/ROMs/desktop/Desktop Mode (Omarchy).sh) and Hyprland (rp4-handheld.desktop, app launcher).
+# alarm may start the two units without a password (/etc/polkit-1/rules.d/50-rp4-mode.rules). The units conflict,
+# so starting one ends the other's session (including the caller): hence --no-block.
+case "$1" in
+desktop)  exec systemctl start --no-block rp4-desktop.service ;;
+handheld) exec systemctl start --no-block rp4-handheld.service ;;
+status)   systemctl is-active -q rp4-desktop && echo desktop || { systemctl is-active -q rp4-handheld && echo handheld || echo none; } ;;
+*)        echo "usage: $0 desktop|handheld|status" >&2; exit 2 ;;
+esac

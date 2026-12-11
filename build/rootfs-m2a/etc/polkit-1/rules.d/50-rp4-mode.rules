@@ -1,0 +1,9 @@
+// rp4-mode: user alarm may start (switch to) handheld or desktop mode without a password.
+polkit.addRule(function (action, subject) {
+    if (action.id == "org.freedesktop.systemd1.manage-units" &&
+        subject.user == "alarm" &&
+        ["rp4-desktop.service", "rp4-handheld.service"].indexOf(action.lookup("unit")) >= 0 &&
+        ["start", "restart"].indexOf(action.lookup("verb")) >= 0) {
+        return polkit.Result.YES;
+    }
+});

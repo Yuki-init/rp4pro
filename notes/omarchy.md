@@ -65,3 +65,14 @@ build/tools/as-alarm (on the device in /root/as-alarm) runs a command as alarm i
   - Otherwise: `omarchy-hyprland-monitor-internal recover`.
 - Omarchy only does this itself on a laptop with the lid shut. It already treats DSI-1 as internal.
 - micro-HDMI mirrors DSI-1 in hardware, so the panel stays on there.
+
+## Switching modes by hand (AUTO_MODE=0)
+- /etc/rp4-hdmi.conf AUTO_MODE=0: plugging or unplugging a cable no longer switches modes, and boot always starts in
+  handheld mode. The panel-backlight handling for micro-HDMI is still active.
+- `rp4-mode desktop|handheld|status` (/usr/local/bin) runs `systemctl start --no-block` on the other mode's unit; the
+  two units conflict, so the running session ends. /etc/polkit-1/rules.d/50-rp4-mode.rules lets alarm start
+  rp4-desktop/rp4-handheld without a password.
+- ES-DE: ~/ROMs/desktop/"Desktop Mode (Omarchy).sh", under ES-DE's stock "Desktop Applications" system (the linear
+  theme has artwork for it).
+- Hyprland/Omarchy: ~/.local/share/applications/rp4-handheld.desktop, "Handheld Mode (ES-DE)", in the app launcher.
+- Tested over SSH as alarm: handheld -> desktop -> handheld.
