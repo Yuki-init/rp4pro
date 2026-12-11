@@ -96,7 +96,15 @@ build/tools/as-alarm (on the device in /root/as-alarm) runs a command as alarm i
   - cmdq_shutdown stops every GCE thread on kexec. Without it, the display loops kept firing the GCE IRQ,
     the next kernel's handler did not clear it (usage 0), and CPU0 soft-locked (panic, reboot).
 - A full-system `systemctl kexec` (Wi-Fi/GPU/audio loaded) hung hard before the fixes; not retested since.
-- Still to do: a cmdline marker (e.g. rp4.kexec=1) so the target can tell success from a fallback, then automatic
-  (not one-shot) mode with a systemd unit that confirms a good boot; then the linux-omarchy-rp4pro package.
+- Automatic mode (kernel #23, 9a87bf83): jumps on every boot while /boot/rp4-kexec.conf exists and
+  RP4BOOT/rp4-kexec/disabled does not. The loader adds /chosen/rp4,kexec-id to the passed tree; the kernel
+  carries it into the live tree (setup.c), so the target's initramfs never chains again and
+  rp4-kexec-confirm.service (multi-user) removes `pending` and writes `last-ok`. A leftover `pending` at the
+  next boot means the jump was never confirmed: the loader logs it to failures.log, writes `disabled` and boots
+  boot_b's kernel. Tested both paths 2026-12-11. Control: `rp4-kexec status|enable|disable` (root).
+- Left DISABLED for now: the only target is a copy of the same kernel. Enable once linux-omarchy-rp4pro exists.
+- One kexec boot lost the USB network link (laptop enumerated but no carrier); re-binding the gadget UDC fixed
+  it. Not seen on other kexec boots. Watch for it.
+- Testing an unconfirmed boot: `systemctl disable rp4-kexec-confirm` (mask fails: the unit file is in /etc).
 - The target kernel must keep the display/GCE assumptions above (it adopts the loader's running display) and the
   UFS blacklist/RO lock.

@@ -73,25 +73,32 @@ fi
 mount -t ext4 -o rw,noatime /dev/$ROOT /newroot || rescue "cannot mount /dev/$ROOT"
 [ -x /newroot/usr/lib/systemd/systemd ] || rescue "/newroot has no systemd"
 
-# ---- kexec into a kernel on the SD root (test stage: one-shot)
-# Armed by creating RP4BOOT/rp4-kexec/arm; needs /newroot/boot/rp4-kexec.conf (shell syntax):
-#   KERNEL=/boot/...  INITRD=/boot/... (optional)  DTB=/boot/... (optional: kexec_load instead of kexec_file_load)
+# ---- kexec into a kernel on the SD root
+# Enabled by /newroot/boot/rp4-kexec.conf (shell syntax):
+#   KERNEL=/boot/...  INITRD=/boot/... (optional)  DTB=/boot/... (optional; default: our own tree)
 #   CMDLINE="..." (optional; empty reuses ours)
-# The arm file is removed and "pending" written before the jump, and whatever boots next and finds
-# "pending" (the kexec'd kernel, or LK after a long-press out of a hang) boots normally and records it,
-# so a bad kernel costs one long-press and never loops.
+# State on RP4BOOT/rp4-kexec (also: rp4-kexec status|enable|disable):
+#   pending   written before each jump; the kexec'd system's rp4-kexec-confirm.service removes it
+#   disabled  no jumping; created when a jump was never confirmed (hang, panic, long-press)
+#   last-ok, failures.log, loader.log
+# The jumped-to kernel finds /chosen/rp4,kexec-id in its tree and never chains again.
 kexec_next() {
   KX=/mnt/boot/rp4-kexec; C=/newroot/boot/rp4-kexec.conf
   mountpoint -q /mnt/boot || return 0
   mkdir -p $KX
-  if [ -f $KX/pending ]; then
-    say "kexec: found pending marker ($(cat $KX/pending)): kexec'd kernel or fallback after a hang, booting normally"
-    mv $KX/pending $KX/last-pending; echo "$(cat /proc/sys/kernel/random/boot_id) $(cat /proc/uptime)" > $KX/last-reached; sync
+  if [ -e /proc/device-tree/chosen/rp4,kexec-id ]; then
+    say "kexec: this kernel was kexec'd (id $(tr -d '\0' < /proc/device-tree/chosen/rp4,kexec-id)), booting it"
     return 0
   fi
-  [ -f $KX/arm ] || return 0
-  rm -f $KX/arm; sync
-  [ -f $C ] || { say "kexec: armed but no $C"; return 0; }
+  if [ -f $KX/pending ]; then
+    say "kexec: last jump was never confirmed ($(cat $KX/pending)), disabling and booting normally"
+    echo "$(date '+%F %T') unconfirmed: $(cat $KX/pending)" >> $KX/failures.log
+    echo "$(date '+%F %T') last jump unconfirmed: $(cat $KX/pending)" > $KX/disabled
+    rm -f $KX/pending; sync
+    return 0
+  fi
+  [ -f $C ] || return 0
+  [ -f $KX/disabled ] && { say "kexec: disabled ($(head -1 $KX/disabled))"; return 0; }
   KERNEL=""; INITRD=""; DTB=""; CMDLINE=""; . $C
   [ -f "/newroot$KERNEL" ] || { say "kexec: kernel /newroot$KERNEL missing"; return 0; }
   set -- -l "/newroot$KERNEL"
@@ -99,9 +106,9 @@ kexec_next() {
   if [ -n "$CMDLINE" ]; then set -- "$@" --command-line="$CMDLINE"; else set -- "$@" --reuse-cmdline; fi
   # The next kernel reads LK's chip calibration from /chosen/atag,devinfo of the tree it is
   # handed (LVTS sensors, and so the fan, fail without it).  Our tree only has it in the live
-  # /proc/device-tree (setup_arch restores it there), not in /sys/firmware/fdt that kexec-tools
-  # would use, so always pass an explicit DTB with it copied in.
-  NDTB=/run/kexec.dtb
+  # /proc/device-tree (setup_arch restores it there), not in /sys/firmware/fdt, so always pass
+  # an explicit DTB with it copied in, plus the rp4,kexec-id marker.
+  NDTB=/run/kexec.dtb; ID=$(cat /proc/sys/kernel/random/uuid)
   if [ -n "$DTB" ]; then cp "/newroot$DTB" $NDTB; else cp /sys/firmware/fdt $NDTB; fi || { say "kexec: no DTB"; return 0; }
   DI=/proc/device-tree/chosen/atag,devinfo
   if [ -f $DI ]; then
@@ -109,13 +116,14 @@ kexec_next() {
   else
     say "kexec: no atag,devinfo to pass on (thermal sensors will fail)"
   fi
+  fdtput -t s $NDTB /chosen rp4,kexec-id "$ID" || { say "kexec: fdtput failed"; return 0; }
   # -c: the kexec_load syscall.  kexec-tools otherwise tries kexec_file_load first, which on
   # arm64 builds the next tree from the running kernel's and silently ignores --dtb.
   set -- -c "$@" --dtb=$NDTB
   say "kexec: loading $KERNEL (kexec $*)"
   kexec "$@" >> $LOG 2>&1 || { say "kexec: load failed"; return 0; }
-  echo "$(cat /proc/sys/kernel/random/boot_id) $KERNEL" > $KX/pending
-  say "kexec: jumping"; cp $LOG $KX/loader.log; sync
+  echo "$ID $KERNEL $(date '+%F %T')" > $KX/pending
+  say "kexec: jumping (id $ID)"; cp $LOG $KX/loader.log; sync
   umount /newroot; umount /mnt/boot; sync
   kexec -e
   say "kexec: kexec -e returned"   # only on failure; the root and RP4BOOT are unmounted now
