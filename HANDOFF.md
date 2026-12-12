@@ -54,6 +54,18 @@ a command in the live Hyprland session.
 - The ES-DE/ROM/BIOS content is the owner's: never commit it. Same for device-backup/, the private ssh key and
   proprietary firmware.
 
+## Rebuilding the SD card (2026-12-12)
+All in `build/laptop/`, on the laptop, offline. Replaces 33/34 + the steps that were done by hand over ssh.
+1. `35-capture-card.sh <mounted root>`: records a working card (mount it with `udisksctl mount -b /dev/sdX2 -o ro,noload`).
+   Writes `build/card/packages.lock` (728 exact versions, in git) and, local only, `rp4build/card/{pkgs,home.tar,local.tar}`.
+   Re-run it after changing packages or settings on the device. Keep `rp4build/card/pkgs`: the repos only carry the newest versions.
+2. `36-build-card-image.sh`: builds `rp4build/out/card-root.ext4` in a user namespace (no sudo, about 3 min).
+   `PERSONAL=0` leaves out ROMs, BIOS, settings and theme.
+3. `sudo 37-write-card.sh /dev/<disk>`: ERASES the card, writes it and verifies it by reading back.
+Compared file by file with the working card on 2026-12-12: same except per-device state. Not yet booted on the device.
+Not carried over (root-only on the card): Wi-Fi networks, Bluetooth pairings, changed passwords (default alarm/alarm, root/root;
+ssh is key-only). ssh host keys are new: `ssh-keygen -R 10.55.0.1` first. Kernel modules must match boot_b (now 9a87bf83).
+
 ## Where things are on this laptop (moved 2026-12-11 to ~/Projects/RP4Linux/; scripts updated)
 - `~/Projects/RP4Linux/rp4pro/` this project: plan, docs, `build/` scripts, `device-backup/` (full partition dump, SHA256SUMS verified;
   `device-backup/wifi/` holds plaintext Wi-Fi passwords, keep private).
@@ -121,8 +133,7 @@ a command in the live Hyprland session.
 - Windows needs the fastboot driver re-picked (WinUsb Device) now and then; not relevant on Linux.
 - The kernel never loads UFS (internal storage): blacklisted on the cmdline and in the rootfs, plus a RO lock.
 - pacman inside a qemu-user chroot fails (no Landlock); build natively here instead.
-- This laptop has no microSD reader; writing the card needs a USB card reader (rootfs: `34-make-rootfs-image.sh`
-  then dd the image into partition 2, or mkfs + copy directly).
+- This laptop has a built-in card reader (`mmcblk0`); USB readers work too (`sdX`). To make a card, see "Rebuilding the SD card".
 
 ## 2026-12-11: display M4U working (m2)
 boot_b = ~/Projects/RP4Linux/rp4build/out/boot-linux-m2.img (sha f2fd3170…), modules 7.3.4-rp4-m2 on the card.
