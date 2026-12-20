@@ -4,7 +4,17 @@ Project: mainline Linux + Arch Linux ARM on a Retroid Pocket 4 Pro (MT6893 / Dim
 handheld = gamescope + console-style frontend; docked = Hyprland/Omarchy desktop. USB-C video and micro HDMI
 output are priorities. Full plan: `OMARCHY-RP4PRO-PLAN.md`. Discord write-up: `WRITEUP-omarchy-discord.md`.
 
-## Start here: state on 2026-12-13
+## 2026-12-20: the card runs TekNix now
+The device's userspace moved to TekNix (`../teknix`, roadmap step 2 in its docs/PLAN.md). From now on the system
+config, package lists, overlays and the image builder live there (`base/`, `profiles/`, `boards/rp4pro/`,
+`make rp4pro-image`); `build/rootfs-*`, `build/card/` and `36-build-card-image.sh` here are kept for history only.
+The kernel, Valkyrie, FEX and package builds are still done here and in rp4build. Renamed on the device:
+rp4-mode/-handheld/-desktop/-update/-powerkey -> teknix-*; rp4-hdmi, rp4-usbc, rp4-kexec keep their names.
+Launcher: "Update System (TekNix)"; ES-DE Tools: "Desktop Mode". Backup of the replaced files on the device:
+/root/pre-teknix-20261220-152103.tar. **Do not run `pacman -Syu` / the updater until [omarchy] rebuilds aquamarine
+for libdisplay-info 0.4** (it stops without changing anything, but it cannot update).
+
+## State on 2026-12-13
 **Running:** the rebuilt SD card, kernel `7.3.4-rp4-m4` in boot_b, new Valkyrie. Handheld mode is the default (switch with
 ES-DE Tools > Desktop Mode, or the Omarchy app launcher > Handheld Mode (ES-DE)). Everything new is in
 `rp4build/merge-20261212/` (called MERGE below).
