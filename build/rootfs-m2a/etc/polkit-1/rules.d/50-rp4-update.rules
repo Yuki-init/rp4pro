@@ -1,0 +1,9 @@
+// "Update System (RP4)": user alarm may start rp4-update.service (a pacman -Syu) without a password.
+polkit.addRule(function (action, subject) {
+    if (action.id == "org.freedesktop.systemd1.manage-units" &&
+        subject.user == "alarm" &&
+        action.lookup("unit") == "rp4-update.service" &&
+        action.lookup("verb") == "start") {
+        return polkit.Result.YES;
+    }
+});

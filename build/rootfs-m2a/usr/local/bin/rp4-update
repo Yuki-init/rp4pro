@@ -1,0 +1,27 @@
+#!/bin/bash
+# System update for the RP4 Pro, run as root by rp4-update.service (launcher: "Update System (RP4)").
+# - pacman -Syu with Omarchy's documented bypass: `omarchy update` would also run Omarchy's migrations, snapshots and
+#   boot-image steps, which are written for a stock Omarchy laptop (HANDOFF "Device facts and gotchas").
+# - IgnorePkg keeps our patched gamescope and mangohud; the update stops if that line is gone.
+# - New Omarchy migrations are listed, never run: read them, then run `omarchy-migrate` as alarm if wanted.
+set -uo pipefail
+echo "== RP4 update, $(date '+%F %H:%M')"
+if ! grep -q '^IgnorePkg *= *gamescope mangohud' /etc/pacman.conf; then
+  echo "STOP: /etc/pacman.conf has no 'IgnorePkg = gamescope mangohud'; an update would replace our patched builds."
+  exit 1
+fi
+before=$(pacman -Q omarchy systemd glibc 2>/dev/null)
+OMARCHY_ALLOW_DIRECT_PACMAN=1 pacman -Syu --noconfirm --overwrite '/usr/share/libretro/info/*'
+rc=$?
+after=$(pacman -Q omarchy systemd glibc 2>/dev/null)
+echo
+[ $rc = 0 ] || echo "pacman exit code $rc: read the messages above."
+orphans=$(pacman -Qdtq)
+[ -n "$orphans" ] && echo "Packages nothing needs any more (remove with: pacman -Rns $(echo $orphans)): $(echo $orphans)"
+pending=$(runuser -u alarm -- env HOME=/home/alarm omarchy-migrate --pending 2>/dev/null || true)
+if [ -n "$pending" ]; then
+  echo "New Omarchy migrations, NOT run (read them in /usr/share/omarchy/migrations/, run with omarchy-migrate as alarm):"
+  for m in $pending; do echo "  $m: $(grep -m1 '^echo' "/usr/share/omarchy/migrations/$m" | sed 's/^echo //; s/^"//; s/"$//')"; done
+fi
+[ "$before" != "$after" ] && echo "systemd, glibc or Omarchy changed: reboot when convenient."
+exit $rc

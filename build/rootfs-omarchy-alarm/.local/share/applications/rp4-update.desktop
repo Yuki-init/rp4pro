@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Update System (RP4)
+Comment=pacman -Syu without Omarchy's migrations; keeps the RP4 builds of gamescope and mangohud
+Exec=xdg-terminal-exec /usr/local/bin/rp4-update-terminal
+Icon=system-software-update
+Categories=System;

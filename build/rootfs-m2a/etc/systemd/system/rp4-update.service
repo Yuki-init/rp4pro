@@ -1,0 +1,9 @@
+[Unit]
+Description=RP4 Pro system update (/usr/local/bin/rp4-update)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/rp4-update
+TimeoutStartSec=infinity
