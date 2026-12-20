@@ -1,48 +1,104 @@
-# RP4 Pro Linux: handoff (updated 2026-12-11, end of day)
+# RP4 Pro Linux: handoff (updated 2026-12-13)
 
 Project: mainline Linux + Arch Linux ARM on a Retroid Pocket 4 Pro (MT6893 / Dimensity 1100). Two modes planned:
 handheld = gamescope + console-style frontend; docked = Hyprland/Omarchy desktop. USB-C video and micro HDMI
 output are priorities. Full plan: `OMARCHY-RP4PRO-PLAN.md`. Discord write-up: `WRITEUP-omarchy-discord.md`.
 
-## Start here: state at the end of 2026-12-11
-**Running:** boot_b = kernel build #23 (`rp4build/out/boot-linux-m3-9a87bf83.img`; each build is also kept as
-`boot-linux-m3-<sha8>.img`). Kernel source: `rp4build/linux`, branch `rp4-m4u`, pushed to the fork
-(Yuki-init/rp4pro-linux) at 99f4cb1c5. Project repo (Yuki-init/rp4pro, main) is pushed and clean.
-Handheld mode (gamescope + ES-DE) is the default; switch with ES-DE Tools > Desktop Mode, or the Omarchy app
-launcher > Handheld Mode (ES-DE).
+## Start here: state on 2026-12-13
+**Running:** the rebuilt SD card, kernel `7.3.4-rp4-m4` in boot_b, new Valkyrie. Handheld mode is the default (switch with
+ES-DE Tools > Desktop Mode, or the Omarchy app launcher > Handheld Mode (ES-DE)). Everything new is in
+`rp4build/merge-20261212/` (called MERGE below).
 
-**Reaching the device:** `ssh root@10.55.0.1` (USB) or `root@192.168.1.204` (Wi-Fi). `/root/as-alarm "<cmd>"` runs
-a command in the live Hyprland session.
+| | In use | Where |
+|---|---|---|
+| Kernel image | `boot-linux-m4-7ba489dd.img` | MERGE/work/out/ (modules in modules/, also on the card) |
+| Kernel source | `dc2d8dcb5`, branch `rp4-m4u-merge-20261212` | rp4build/linux, **local only, not pushed** |
+| Valkyrie | upstream `10be7e574` + our 2 patches | MERGE/work/out/valkyrie/ (source: MERGE/home/valkyrie) |
+| Cores from libretro's buildbot | Dolphin, MAME 2003-Plus | MERGE/cores/ (SHA256SUMS); on the card in ~/.config/retroarch/cores |
 
-**Fixed today:**
+**Not committed or pushed:**
+- Kernel merge branch: committed locally, not pushed to the fork.
+- rp4pro: `b610514` (card scripts) is 1 ahead of origin; this HANDOFF edit is uncommitted.
+- The m4 stage files (`initramfs-m4/`, `kconfig-m4.config`) exist only in MERGE/project/build. They are copies of m3 with
+  the name changed.
+
+**Rollback to m3:** flash `rp4build/out/boot-linux-m3-9a87bf83.img` to boot_b, `fastboot set_active b`, and on the device
+copy `/root/libvulkan_valkyrie.so.m3` over `/usr/lib/libvulkan_valkyrie.so`. The m3 modules are still on the card.
+
+**Reaching the device:** `ssh root@10.55.0.1` (USB). The rebuilt card has new host keys: run `ssh-keygen -R 10.55.0.1` first
+(not done yet). Expected ED25519 key: `SHA256:k4qoO2FDPaEZVPQGGtsghVHXWUchAvXqB16jB0xa3oM`. Wi-Fi is not set up on this
+card, so `192.168.1.204` does not answer and the clock is wrong (about 8 h behind). `/root/as-alarm "<cmd>"` runs a
+command in the live Hyprland session.
+
+### Done 2026-12-12/13
+- Merged skiretic's `rp4pro-combined` (27 commits, f8e50b933): USB-C DisplayPort audio, panfrost job latency and cache-flush
+  work. Four of our commits are upstream now; the M4U and the three kexec commits are still only ours.
+- Upstream turns the vblank CPU-latency request OFF by default. We keep it at 100 us
+  (`mediatek_drm.rp4_vblank_qos_us`, writable in /sys/module/mediatek_drm/parameters). Keep this in future merges: it is the
+  60 fps fix.
+- The new UFS options (USERDATA_WINDOW, SLEEP) are off; the RO lock is on. Keep it that way.
+- Checked on m4: clean boot, no failed services, no new kinds of kernel error compared with m3, vkcube 59.7 fps on the panel.
+- The rebuilt card (36/37 scripts) boots and works.
+- NES: installed `libretro-mesen`. DS: ES-DE set to melonDS. MAME: ES-DE set to MAME 2003-Plus for the whole system.
+- Dolphin crash fixed, SSX Tricky confirmed by the owner. The packaged core imports 13 glslang functions that RetroArch also
+  exports from its own, different copy, so GlslangToSpv aborted. libretro's build has glslang inside. The
+  `libretro-dolphin` package is removed: do not reinstall it.
+
+### Open
+- **Power-button tap = suspend** (2026-12-20): works in handheld and desktop mode on m5 (s2idle, wakes with the button).
+  Installed live on the card and part of the scripted card image. Details: notes/power-key-suspend.md.
+- **Not tested on m4:** speakers, gamepad in a long session, micro-HDMI, USB-C dock, USB-C DP audio, Wi-Fi/Bluetooth
+  connections, the Wii games, any game speedup from the new Valkyrie.
+- **Battery estimate is wrong** (the battery itself is fine). The MT6359 fuel gauge driver IS in our kernel. It sets its
+  starting charge from the voltage at boot: one boot drawing 2.5 A gave 0%, the next on external power gave 40%. Look at
+  the "boot OCV" anchor in drivers/power/supply/rp4pro_battery.c.
+- **PD charging:** the 9 V code is in our kernel but `CONFIG_CHARGER_RP4PRO_DUALCHG` is off, and without it the port stays at
+  5 V. Probably the cause. Try it in a separate build, since it changes charging.
+- **USB NCM stalls** on bulk transfers (~74 MB). Workaround that worked: 24 MB pieces, one ssh connection each, hash check.
+- 47 of the 375 MAME games do not load; another core does not help, the zips are incomplete or unknown:
+  - 18 of them work from `cps2/` with FinalBurn Neo (1944 19xx batcir cybots dimahoo ecofghtr gigawing megaman2 mmatrix mvsc
+    nwarr ringdest sfa2 sfa3 sgemf spf2t ssf2t vsav2).
+  - 25 need newer copies from a MAME 2003-Plus set: arknoidu armwaru avspu ddcrew ddsomu ddtodu dstlku endurobl fantzn2
+    mshvsfj outzone pengo polepos progear renegade shdancer superman tekken tekken2 tekken3 vf volfied vsavu xmcotau
+    xmvsfur1 (progear fails from cps2 too).
+  - 4 unknown to every core: chplftb puyopuya shangonb thndrbdj.
+- RetroArch's own menu does not list Dolphin or MAME 2003-Plus (its core folder is /usr/lib/libretro). Start them from ES-DE.
+  pacman does not update them either.
+- From 2026-12-11: backlight off with a monitor attached to be confirmed; a full-system `systemctl kexec` hung hard
+  before the display/GCE fixes and was not retested.
+
+### Next
+1. Test the "Not tested on m4" list.
+2. The card build now takes the m5 modules and the m4 Valkyrie straight from the MERGE folders (KOUT/VALK in
+   36-build-card-image.sh). Moving them into rp4build/out and the m5 stage files into rp4pro/build is still to do.
+3. Write and boot the scripted card image (see "Building the SD card from scripts").
+4. Push the kernel branch and rp4pro when the owner says so.
+5. Battery anchor, then the PD build.
+6. Package `linux-omarchy-rp4pro`: our tree on Omarchy's aarch64 kernel (7.3.8-12 on 2026-12-12, so aim for 7.3.8, not
+   7.3.6) with its patches and config.aarch64 plus an RP4 fragment (model: linux-omarchy-cix in omacom/omarchy-pkgs).
+   Install to the SD card's /boot with an initramfs. Keep the display/GCE kexec fixes, the rp4,kexec-id carry-over and the
+   UFS blacklist and RO lock. Then point /boot/rp4-kexec.conf at it (KERNEL, INITRD, DTB, CMDLINE with the UFS blacklist).
+   On the rebuilt card the kexec loader is enabled but idle because that file does not exist.
+
+### Building and flashing without sudo
+- `MERGE/box.sh <cmd>`: rootless sandbox with the container's toolchain read-only; /work = MERGE/work, STAGE=m4.
+  Kernel: `MERGE/box.sh env LOCALVERSION= bash -c 'bash /project/build/laptop/31-build-kernel.sh && bash /project/build/laptop/32-make-bootimg.sh'`
+  (commit first; without `LOCALVERSION=` the version gets a "+"). Valkyrie: `MERGE/box.sh bash /work/valk.sh`.
+- `MERGE/fastboot.sh`: fastboot without root. /new = MERGE/work/out, /old = rp4build/out.
+  `systemctl reboot --reboot-argument=bootloader` on the device, then `flash boot_b /new/<image>`, `set_active b`, `reboot`.
+  set_active is needed: slot b shows as unbootable with 0 tries. getvar still shows the old slot until the reboot.
+- Install modules and Valkyrie on the card BEFORE flashing.
+
+## Earlier: 2026-12-11
 - Sound: speaker-amp bus i2c7 at 100 kHz (it NACKed at 400 kHz). Speaker gain is unchanged: Headset Volume pinned
   at -10 dB, ADDA 8000, software volume. A mic sweep showed the top ~15% of the slider limits and distorts; the owner
   is fine with it.
-- Battery: not low (Android showed 99%); our Linux estimate is wrong.
 - Kexec chainload toward linux-omarchy works: notes/omarchy.md "Kexec chainload". Loader in the boot_b initramfs,
   automatic with confirm-or-fallback, `rp4-kexec status|enable|disable`. Kernel fixes: display kept running and
   GCE threads stopped across kexec; /chosen/rp4,kexec-id carried over. The loader passes LK's atag,devinfo in an
   explicit DTB with `kexec -c` (without it the thermal sensors fail and the fan runs at full).
-  Currently DISABLED (its only target is a copy of the same kernel).
-- Emulators: 21 RetroArch cores + standalone Stella, BIOS files, 43 test cartridge games, and an ES-DE "Emulators"
-  system (RetroArch/Stella settings). Disc games not copied yet. Notes: notes/omarchy.md "Emulators".
-
-**Open:**
-- Linux battery estimate far too low (rp4pro-adc-battery: 2% at 3.61 V under load).
-- USB NCM link stalls on bulk transfers (rsync stops at ~74 MB); copy large files over Wi-Fi. Once, a kexec boot
-  had no USB carrier until the gadget UDC was re-bound.
-- Backlight off with a monitor attached (kernel fix flashed in #15) still to be confirmed by the owner.
-- PD charging/passthrough (USB-C) not done.
-- A full-system `systemctl kexec` (Wi-Fi/GPU/audio up) hung hard before the display/GCE fixes; not retested.
-
-**Next:**
-1. Package `linux-omarchy-rp4pro`: our tree moved onto Omarchy's 7.3.6 with its aarch64 patches and
-   config.aarch64 plus an RP4 fragment (model: linux-omarchy-cix in omacom/omarchy-pkgs). Install to the SD card's
-   /boot with an initramfs. Keep the display/GCE kexec fixes, the rp4,kexec-id carry-over and the UFS blacklist and
-   RO lock. Then point /boot/rp4-kexec.conf at it (KERNEL, INITRD, DTB, CMDLINE with the UFS blacklist) and run
-   `rp4-kexec enable`.
-2. Fix the battery estimate.
-3. Look into the USB NCM stall.
+- Emulators: RetroArch cores + standalone Stella, BIOS files, and an ES-DE "Emulators" system (RetroArch/Stella settings).
+  Notes: notes/omarchy.md "Emulators".
 
 **Rules that bit us (read "Device facts and gotchas" too):**
 - Never `fastboot boot`: LK panics and falls back to Android. Recover with Android Settings > Run script >
@@ -54,76 +110,39 @@ a command in the live Hyprland session.
 - The ES-DE/ROM/BIOS content is the owner's: never commit it. Same for device-backup/, the private ssh key and
   proprietary firmware.
 
-## Rebuilding the SD card (2026-12-12)
-All in `build/laptop/`, on the laptop, offline. Replaces 33/34 + the steps that were done by hand over ssh.
-1. `35-capture-card.sh <mounted root>`: records a working card (mount it with `udisksctl mount -b /dev/sdX2 -o ro,noload`).
-   Writes `build/card/packages.lock` (728 exact versions, in git) and, local only, `rp4build/card/{pkgs,home.tar,local.tar}`.
-   Re-run it after changing packages or settings on the device. Keep `rp4build/card/pkgs`: the repos only carry the newest versions.
-2. `36-build-card-image.sh`: builds `rp4build/out/card-root.ext4` in a user namespace (no sudo, about 3 min).
-   `PERSONAL=0` leaves out ROMs, BIOS, settings and theme.
-3. `sudo 37-write-card.sh /dev/<disk>`: ERASES the card, writes it and verifies it by reading back.
-Compared file by file with the working card on 2026-12-12: same except per-device state. Not yet booted on the device.
-Not carried over (root-only on the card): Wi-Fi networks, Bluetooth pairings, changed passwords (default alarm/alarm, root/root;
-ssh is key-only). ssh host keys are new: `ssh-keygen -R 10.55.0.1` first. Kernel modules must match boot_b (now 9a87bf83).
+## Building the SD card from scripts (2026-12-20)
+All in `build/laptop/`, on the laptop. No working card is needed any more (35-capture-card.sh and packages.lock are gone).
+1. `36-build-card-image.sh` (no sudo, network, ~10 min): ALARM tarball + `build/card/packages.txt` at the newest repo
+   versions + our builds listed in `build/card/local-packages.txt` (rp4build/out/pkg, build-pkg.sh) + m5 modules
+   (KVER/KOUT), Valkyrie (VALK), Valkyrie GL, firmware, FEX rootfs, tools compiled from build/tools, buildbot cores
+   (rp4build/dl/cores, SHA256SUMS) + the overlays; Omarchy's headless first-install sets up alarm and the theme.
+   Output `rp4build/out/card-root.ext4`, plus `card-root.packages` (the exact versions that build got).
+   pacman.conf gets `IgnorePkg = gamescope mangohud` so updates keep our patched builds.
+   Not in the image: ROMs, BIOS, saves (step 3), Wi-Fi networks, ssh host keys.
+2. `sudo 37-write-card.sh /dev/<disk>`: ERASES the card, writes it and verifies it by reading back.
+3. `39-personal-data.sh pull alarm@<ip>` before replacing a card, `push alarm@<ip>` after: ROMs, BIOS, saves, states,
+   ES-DE game data, in rp4build/personal. Over Wi-Fi (USB NCM stalls on bulk transfers).
+Settings that used to live only on the card are in git now: rootfs-card-alarm (ES-DE settings, alternative emulators,
+Tools/Emulators launchers, RetroArch core options), rootfs-m2a-alarm retroarch.cfg overrides, build/tools/rp4-{ab,bench,iolog}.
+First image built 2026-12-20 (sha 019e9872...; before the /run fix below, so rebuild before writing it). Not written to
+a card: the running card was brought to the same state in place instead (below).
 
-## Where things are on this laptop (moved 2026-12-11 to ~/Projects/RP4Linux/; scripts updated)
-- `~/Projects/RP4Linux/rp4pro/` this project: plan, docs, `build/` scripts, `device-backup/` (full partition dump, SHA256SUMS verified;
-  `device-backup/wifi/` holds plaintext Wi-Fi passwords, keep private).
-- `~/Projects/RP4Linux/rp4build/` work dir: `linux/` (skiretic/rp4pro-linux at 303ec6da), `buildroot/` (Arch Linux ARM container,
-  systemd-nspawn, all build tools; nothing is installed on the laptop itself), `dl/` (verified ALARM tarball),
-  `out/pkgcache-m2/` (186-package upgrade set for the device incl. mesa 26.3.1, gamescope 3.17.1),
-  `out/tools/` (kmscube, drm_info aarch64).
-- `~/Projects/RP4Linux/rp4build/bin/ns.sh <cmd>` runs a command in the container with `~/Projects/RP4Linux/rp4build`->/work, `~/Projects/RP4Linux/rp4pro`->/project.
-- `~/Projects/RP4Linux/rp4pro/build/laptop/`: native build scripts 30-34 + `build-all.sh [stage]` (untested on the laptop: a
-  rebuild was started and then stopped on request; check `pgrep -af build-all` for a leftover process),
-  `build-m2.sh`, `build-valkyrie.sh`, `usbtool.sh` (adb/fastboot from the container with USB passed through;
-  not installed yet). The older top-level `build/0x-*.sh` scripts are the Windows/WSL versions.
-
-## Status
-- M0 done: our kernel boots from `boot_b`.
-- M1 done: Arch Linux ARM boots from the spare microSD (p1 FAT32 RP4BOOT, p2 ext4 label `rp4root`) to a login;
-  USB serial (ACM) + USB network (NCM, device 10.55.0.1, host gets 10.55.0.10 by DHCP) + sshd. Built-in g_multi
-  is disabled (`build/kconfig-m1.config`). `boot_b` currently holds `boot-linux-m1.img` (sha256 b70c9c2b...).
-- M2 in progress:
-  - Vulkan: skiretic/valkyrie (PanVK fork for Mali-G77, Vulkan 1.4 ICD) BUILT 2026-12-11 at c4d27f8:
-    `rp4build/out/valkyrie/` (libvulkan_valkyrie.so + valkyrie_icd.aarch64.json -> /usr/lib, /usr/share/vulkan/icd.d).
-    Fix: bindgen 0.73 + libclang 23 made size_t opaque; build-valkyrie.sh now uses clang22's libclang (LIBCLANG_PATH).
-  - 2026-12-11, card updated OFFLINE on the laptop (nspawn into mmcblk0p2): laptop key in alarm+root authorized_keys;
-    pkgcache-m2 installed (255 pkgs; mesa 26.3.1, gamescope 3.17.1, systemd 262.2); Valkyrie ICD in /usr/lib +
-    /usr/share/vulkan/icd.d; kmscube + drm_info in /usr/local/bin; seatd enabled; alarm in seat/video/input/render/audio.
-    New rootfs images (33-make-rootfs.sh) authorize every `build/ssh/*.pub` (incl. laptop_id_ed25519.pub).
-  - Device test 2026-12-11 (ssh alarm@/root@10.55.0.1 with the laptop key): clean boot on systemd 262, no failed units.
-    card0 = panfrost (render), card1 = mediatek-drm (DSI-1 750x1334 connected, DP-1). panfrost loads fine.
-    * Vulkan OK: vulkaninfo -> "Mali-G77 MC9 (Valkyrie)", Vulkan 1.3. vkcube --wsi display: no displays (expected,
-      split display/render devices).
-    * GL: falls back to llvmpipe. Stock Mesa 26.3 panfrost (gallium) does not know G77 (0x9080; Valkyrie adds it in
-      src/panfrost/model/pan_model.c). Fix: build Valkyrie with -Dgallium-drivers=panfrost (+kmsro) too.
-    * gamescope 3.17.1: picks the G77 via Valkyrie, then "Missing required extension: VK_EXT_robustness2".
-      PanVK only advertises robustness2/nullDescriptor for PAN_ARCH >= 10 (CSF); G77 is v9 JM. No Valkyrie
-      branch (up to valkyrie-v6-rp4-25, valkyrie-next) adds it. Zink fails on the same nullDescriptor gap.
-      Options: patch gamescope to not need null descriptors (dummy texture), or implement nullDescriptor for JM.
-
-- M2 progress 2026-12-11 (later):
-  * OpenGL on the GPU: Valkyrie GL stack (build-valkyrie-gl.sh -> out/valkyrie-gl.tar.zst) in /opt/valkyrie-gl on the
-    device, enabled by /etc/profile.d/valkyrie-gl.sh (glvnd vendor json + LD_LIBRARY_PATH + GBM/DRI paths).
-    kmscube: "Mali-G77 MC9 (Panfrost)", GLES 3.1, 600 frames OK.
-  * Valkyrie patch `build/patches/valkyrie-0001-v9-nulldescriptor.patch` (local branch rp4-nulldesc-v9 in the
-    container's /root/valkyrie): robustness2 + nullDescriptor advertised for v9 (JM already implements it).
-  * gamescope patch `build/patches/gamescope-0001-split-kms-device.patch`, package `build/pkg/gamescope-rp4`
-    (3.17.1-1.1, build-gamescope.sh -> out/pkg/): if the Vulkan primary node is not KMS, let the session pick it.
-    gamescope now starts on DSI-1 750x1334@60, but every scanout import fails: drmPrimeFDToHandle EINVAL.
-    Cause: mediatek-drm has no IOMMU (M4U disabled in the DT, no driver for "mediatek,iommu_v0"), so it only takes
-    contiguous (CMA, 256 MB) buffers; panfrost/Vulkan buffers are shmem pages. kmscube works because kmsro allocates
-    on the display device. Fix options: (a) M4U/SMI driver for MT6893 display, (b) gamescope allocates its output
-    images with GBM on card1 (CMA) and imports them into Vulkan, used with --force-composition.
-  * Device has no RTC/NTP over USB: clock drifts; set it with `ssh root@10.55.0.1 date -s @$(date +%s)`.
-  * Kernel log shows panfrost "audit ... no BO mapped at the VA" page-fault dumps during gamescope: worth a look.
-
-- Decision 2026-12-11: fix scanout by bringing up the display IOMMU (M4U), not by patching gamescope's allocator.
-  Plan + findings: `notes/m4u-display-iommu-plan.md` (mainline 7.3.4 already has mt6893-iommu-mm + mt6893 SMI
-  drivers; needs DT nodes, config, and adapting the vendor mediatek_v2 DRM + downstream SMI users).
+**In-place update of the running card (2026-12-20):** IgnorePkg = gamescope mangohud, `pacman -Syu` + strace (92
+packages: Xwayland 26.1, Hyprland 0.57.2-22, libretro cores, mesa, qt6), orphans removed, /usr/local strace + libunwind
+removed. Its package list now equals the image's (only diffutils differs). Rebooted: no failed units, ES-DE up
+with all 2321 games, kernel errors identical to the m5 list. Old pacman.conf: /root/pacman.conf.pre-ignorepkg.
+Build scripts, patches, gotchas: notes/fex-proton.md.
 
 ## Device facts and gotchas
+- Upgrading the device: launcher entry "Update System (RP4)" (alarm, no password), or `systemctl start rp4-update`.
+  rp4-update runs `OMARCHY_ALLOW_DIRECT_PACMAN=1 pacman -Syu` (Omarchy's hook refuses a plain -Syu and wants
+  `omarchy update`, whose migrations and snapshots assume a stock Omarchy laptop), stops if IgnorePkg (gamescope,
+  mangohud) is gone, lists orphans and NEW Omarchy migrations without running them, and says when to reboot.
+  Omarchy's boot-splash hook is masked (/etc/pacman.d/hooks -> /dev/null): it needs mkinitcpio, our initramfs is in
+  boot_b. Migrations so far: all 432 were marked done at Omarchy's first install, none ever ran here.
+- /run must be 0755. The initramfs mounted it without a mode (1777) and Omarchy's sudo hook aborted every upgrade.
+  Fixed in the initramfs source (initramfs-m3, MERGE initramfs-m4/m5: mode=0755) and, without a reflash, by
+  rootfs-card/etc/tmpfiles.d/rp4-run-mode.conf (on the card since 2026-12-20).
 - Bootloader unlocked; Android on slot a, Linux kernel in `boot_b`. LK panics on `fastboot boot`: flash `boot_b`.
 - Slot switching from Android: `/data/local/tmp/rp4-slot.sh` (pushed over adb) + one-line launchers on the card
   (`scripts/10-reboot-to-linux-once.sh`, `12-...android...`, `13-slot-status.sh`), run from stock Settings > Run
