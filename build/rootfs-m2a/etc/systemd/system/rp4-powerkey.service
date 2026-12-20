@@ -1,0 +1,11 @@
+[Unit]
+Description=RP4 Pro: tap the power button to suspend (/usr/local/bin/rp4-powerkey)
+After=systemd-logind.service
+
+[Service]
+ExecStart=/usr/local/bin/rp4-powerkey
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
