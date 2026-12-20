@@ -1,0 +1,10 @@
+# Packages built on the laptop (build/laptop/build-pkg.sh <dir>, output rp4build/out/pkg); the newest file of each is
+# installed with pacman -U. gamescope and mangohud are also in the repos: pacman.conf IgnorePkg keeps ours.
+# name           recipe (build/pkg/...)
+freeimage        freeimage
+emulationstation-de es-de-rp4
+gamescope        gamescope-rp4
+mangohud         mangohud-rp4
+wvkbd            wvkbd
+fex-emu-rp4      fex-emu-rp4
+proton-ge-rp4    proton-ge-rp4
