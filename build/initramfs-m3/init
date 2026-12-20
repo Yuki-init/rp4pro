@@ -12,7 +12,7 @@ mount -t sysfs sysfs /sys
 mount -t devtmpfs devtmpfs /dev
 mkdir -p /dev/pts /run /tmp /newroot /mnt/boot
 mount -t devpts devpts /dev/pts
-mount -t tmpfs tmpfs /run
+mount -t tmpfs -o mode=0755,nosuid,nodev tmpfs /run
 mount -t configfs configfs /sys/kernel/config
 
 LOG=/run/rp4-initramfs.log
