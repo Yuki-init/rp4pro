@@ -14,6 +14,20 @@ Launcher: "Update System (TekNix)"; ES-DE Tools: "Desktop Mode". Backup of the r
 /root/pre-teknix-20261220-152103.tar. **Do not run `pacman -Syu` / the updater until [omarchy] rebuilds aquamarine
 for libdisplay-info 0.4** (it stops without changing anything, but it cannot update).
 
+## State on 2026-12-24: kernel m6 (slim, boot_b writable from Linux)
+**Running:** `7.4.0-rc6-rp4-m6` in boot_b (`boot-linux-m6.img`, sha a62e2b78…), branch `rp4-m6` of rp4build/linux
+(uncommitted when built: UFS boot_b window option). Build: `merge-20261213/box.sh env STAGE=m6 KBUILD=/work/kbuild-m6
+OUT=/work/out-m6 FRAGMENTS=rp4pro_slim.config LOCALVERSION= bash -c '.../laptop/31-build-kernel.sh && .../32-make-bootimg.sh'`
+(`LOCALVERSION=` avoids the "+" of an uncommitted tree). Output in merge-20261213/work/out-m6; m5 files untouched.
+- `rp4pro_slim.config`: every non-MediaTek platform and PCI off, plus game-controller, UAS and NTFS modules.
+  Against m5: Image 49.6 -> 32.7 MB, modules 1657 -> 898 (stripped 95 -> 47 MB), boot 14.0 -> 7.7 s, kernel RAM ~16 MB
+  less, same 39 modules loaded, no new kernel error kinds. Modules now install stripped (INSTALL_MOD_STRIP=1).
+- `CONFIG_SCSI_UFS_RP4PRO_BOOTB_WINDOW`: the RO lock stays on; its one write window is the GPT partition boot_b
+  (LUN 2, LBA 314624..331007). UFS stays unloaded in normal use. `teknix-flash-boot <image>` (TekNix rp4pro overlay)
+  loads it, checks the window, saves boot_b to /var/lib/teknix/boot_b, writes, verifies, unloads. Tested 2026-12-24:
+  m5 written and m6 written back, both verified. Flashing still needs the owner's OK each time.
+- Rollback: `teknix-flash-boot` a backup or `boot-linux-m5.img`, or fastboot as before (m5 has no window).
+
 ## State on 2026-12-13
 **Running:** the rebuilt SD card, kernel `7.3.4-rp4-m4` in boot_b, new Valkyrie. Handheld mode is the default (switch with
 ES-DE Tools > Desktop Mode, or the Omarchy app launcher > Handheld Mode (ES-DE)). Everything new is in
