@@ -4,6 +4,31 @@ Project: mainline Linux + Arch Linux ARM on a Retroid Pocket 4 Pro (MT6893 / Dim
 handheld = gamescope + console-style frontend; docked = Hyprland/Omarchy desktop. USB-C video and micro HDMI
 output are priorities. Full plan: `OMARCHY-RP4PRO-PLAN.md`. Discord write-up: `WRITEUP-omarchy-discord.md`.
 
+## 2026-12-25 evening: btrfs card fixed (it was the fstab, not the SD card)
+The SD512 btrfs boots "lost the card" because TekNix's fstab had `/ ro`: systemd-remount-fs remounts /, and on
+btrfs that makes the whole filesystem read-only, so /var and /home went ro: no journal, no ssh host keys (sshd
+refused), no growfs. Reads kept working, so Pegasus ran. Fixed in teknix (no / line in fstab), image
+20261225.1741 built; the SD512 has the debug image (20261225.1552 + baked host keys) with the fstab fix applied in
+/etc's overlay. On m8 the SD512 passed: 2 GiB write+verify on ext4, fstrim of 458 GiB, btrfs loop writes, growfs.
+Whether the m8 card settings (HS, 3.3 V) cured the original Android/Linux dropouts is still open: long-run test.
+`37-write-card.sh` asks to type the device name: non-interactive use needs `echo mmcblk0 |`.
+
+## 2026-12-25 afternoon: SD dropouts, kernel m8 built (not flashed)
+The "reboot to Linux script not working" was the card: the RP4 loses the SanDisk SD512 after a while in Android
+(mmc0 -110, launcher on the card unreadable) and in Linux (ES-DE froze, sshd never started, nothing reached @var).
+The same card passes 300 power-off/wake cycles in the laptop reader (`notes/laptop-sd-reader.md`). The old Lexar
+LX128 works in the RP4 at DDR50, 1.8 V signalling, vmch 3.5 V. The SC200 is faulty in the laptop too: retire it.
+- **m8** = m7 + one DT commit (`rp4-m8` branch of rp4build/linux, c149e37a3): vmch (LDO5) fixed at 3.3 V, all UHS-I
+  modes deleted from msdc1 (high speed at 3.3 V only). DTB diff vs m7 is exactly those lines. Kernel config identical.
+  Output `merge-20261213/work/out-m8/boot-linux-m8.img` (sha d982caeb…), modules `out-m8/modules` (7.4.0-rc6-rp4-m8).
+  Built with the m6/m7 command below, STAGE=m8 KBUILD=/work/kbuild-m8 OUT=/work/out-m8.
+- To test: m8's modules must be on the card (GPU is a module; mmc, regulator, btrfs, NCM are built in). Old ext4
+  card: copy them in next to m7's. btrfs card: rebuild the TekNix image with `KOUT=.../out-m8`.
+- **2026-12-25 15:40: m8 is in boot_b** and boots the Lexar LX128 (old ext4 card): SD high-speed, 50 MHz, 3.3 V,
+  no failed units, no mmc0 errors after 18 min. m7 saved at `/var/lib/teknix/boot_b/boot_b-20261225-145023.img`.
+  Next: rebuild the btrfs image with `KOUT=.../out-m8` and boot the SD512 on m8.
+- If the SD512 is stable on m8, add UHS modes back one at a time (SDR50 first), vmch staying at 3.3 V.
+
 ## State on 2026-12-25: m7 in boot_b, first read-only btrfs card not booted yet (paused here)
 **boot_b = m7** (`merge-20261213/work/out-m7/boot-linux-m7.img`, built-in initramfs `work/initramfs-m7/init`), flashed
 from Linux with `teknix-flash-boot`; the previous boot_b (m6) is saved on the old ext4 card at
