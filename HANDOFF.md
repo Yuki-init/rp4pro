@@ -4,6 +4,18 @@ Project: mainline Linux + Arch Linux ARM on a Retroid Pocket 4 Pro (MT6893 / Dim
 handheld = gamescope + console-style frontend; docked = Hyprland/Omarchy desktop. USB-C video and micro HDMI
 output are priorities. Full plan: `OMARCHY-RP4PRO-PLAN.md`. Discord write-up: `WRITEUP-omarchy-discord.md`.
 
+## 2026-12-25 night: writable system, kernel m9 (current state)
+The read-only root went too far: the goal is now fewer writes to SD/UFS. teknix 40b9914: the btrfs system
+subvolume is writable (marker `usr/lib/teknix/writable-system`), no /etc overlay, pacman works on the device;
+journal 64M, synced every 5 min; `commit=60`; /tmp tmpfs (Arch default). See teknix docs/immutable.md (top note).
+- **boot_b = m9** = m8 + initramfs change only (config diff: LOCALVERSION, INITRAMFS_SOURCE). Source
+  `merge-20261213/project/build/initramfs-m9`, output `work/out-m9/boot-linux-m9.img` (sha b6539e33…). Read-only
+  images (no marker) still boot read-only with the overlay; ext4 cards unchanged. m8 saved at
+  `work/out-m8/boot_b-saved-before-m9.img` (same bytes as boot-linux-m8.img, padded).
+- SD512 = TekNix 20261225.1851: boots to Pegasus, / /var /home rw with commit=60, no failed units.
+- Next: hands-on tests (game, speakers, power-key suspend/wake, dock); long-run SD stability on m8's HS/3.3 V
+  settings (28 min clean so far); then UHS modes back one at a time.
+
 ## 2026-12-25 evening: btrfs card fixed (it was the fstab, not the SD card)
 The SD512 btrfs boots "lost the card" because TekNix's fstab had `/ ro`: systemd-remount-fs remounts /, and on
 btrfs that makes the whole filesystem read-only, so /var and /home went ro: no journal, no ssh host keys (sshd
