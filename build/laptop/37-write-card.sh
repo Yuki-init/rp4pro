@@ -1,10 +1,12 @@
 #!/bin/bash
 # [laptop, host, root] ERASES a card and writes a bootable RP4 card: GPT, p1 FAT32 RP4BOOT (512 MiB, Android-visible),
-# p2 ext4 rp4root (rest; the root grows to fill it at first boot). Reads the image back to verify it.
+# p2 rp4root (rest; the root grows to fill it at first boot). Reads the image back to verify it.
+# IMAGE=<file>: the root image to write (default rp4build/out/card-root.ext4), e.g. TekNix's
+#   out/rp4pro/teknix-rp4pro-root.btrfs (read-only system snapshots, needs kernel m7 in boot_b).
 # Usage: sudo 37-write-card.sh /dev/mmcblk0
 set -euo pipefail
 D=$(readlink -f "${1:?usage: sudo $0 <whole-disk device>}"); N=$(basename "$D")
-T=$(cd "$(dirname "$(readlink -f "$0")")/../../.." && pwd); I=$T/rp4build/out/card-root.ext4; SL=$T/rp4pro/build/slot-switch
+T=$(cd "$(dirname "$(readlink -f "$0")")/../../.." && pwd); I=$(readlink -f "${IMAGE:-$T/rp4build/out/card-root.ext4}"); SL=$T/rp4pro/build/slot-switch
 die() { echo "REFUSED: $*"; exit 1; }
 [ "$(id -u)" = 0 ] || die "run with sudo"
 [ -b "$D" ] && [ "$(lsblk -dno TYPE "$D")" = disk ] || die "$D is not a whole disk"
@@ -15,7 +17,7 @@ SZ=$(blockdev --getsize64 "$D"); IS=$(stat -c %s "$I")
 [ "$SZ" -lt $((2100*1000*1000*1000)) ] || die "larger than any SD card"
 for m in $(lsblk -nro MOUNTPOINTS "$D"); do case "$m" in /run/media/*|/mnt/*|/media/*) ;; *) die "$D is in use at $m";; esac; done
 lsblk -no LABEL "$D" | grep -qx rp4root && [ "${OVERWRITE_RP4:-0}" != 1 ] && die "this card already holds an RP4 system (OVERWRITE_RP4=1 to replace it)"
-echo "Checking the image"; (cd "$(dirname "$I")" && sha256sum -c card-root.ext4.sha256)
+echo "Checking the image"; (cd "$(dirname "$I")" && sha256sum -c "$(basename "$I").sha256")
 lsblk -o NAME,SIZE,FSTYPE,LABEL,MOUNTPOINTS,MODEL "$D"
 read -rp "Everything on $D will be ERASED. Type $N to continue: " a; [ "$a" = "$N" ] || die "not confirmed"
 for p in $(lsblk -nro NAME "$D" | tail -n +2); do umount "/dev/$p" 2>/dev/null || true; done

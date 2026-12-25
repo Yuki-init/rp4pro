@@ -1,8 +1,33 @@
-# RP4 Pro Linux: handoff (updated 2026-12-13)
+# RP4 Pro Linux: handoff (updated 2026-12-25)
 
 Project: mainline Linux + Arch Linux ARM on a Retroid Pocket 4 Pro (MT6893 / Dimensity 1100). Two modes planned:
 handheld = gamescope + console-style frontend; docked = Hyprland/Omarchy desktop. USB-C video and micro HDMI
 output are priorities. Full plan: `OMARCHY-RP4PRO-PLAN.md`. Discord write-up: `WRITEUP-omarchy-discord.md`.
+
+## State on 2026-12-25: m7 in boot_b, first read-only btrfs card not booted yet (paused here)
+**boot_b = m7** (`merge-20261213/work/out-m7/boot-linux-m7.img`, built-in initramfs `work/initramfs-m7/init`), flashed
+from Linux with `teknix-flash-boot`; the previous boot_b (m6) is saved on the old ext4 card at
+`/var/lib/teknix/boot_b/boot_b-20261225-011821.img`. m7 boots the old ext4 card cleanly (10.6 s, no failed units, no
+new kernel error kinds vs m6); m7's modules were added to that card next to m6's.
+- TekNix btrfs image `teknix/out/rp4pro/teknix-rp4pro-root.btrfs` (system 20261224.1840) written and verified on:
+  1. a 183 GB SanDisk "SC200" (ex RG DS ROCKNIX card): the RP4 stopped at a text console, very likely the m7
+     initramfs rescue shell ("no partition named rp4root"): nothing was written to @var or RP4BOOT/rp4-logs. That card
+     fails to initialise in the laptop reader too ("Card stuck being busy", error -110). **Don't use it for systems.**
+     Its ROCKNIX savestates are in `teknix/personal/rgds-rocknix-savestates-20261225/`.
+  2. a 512 GB SanDisk "SD512" (ex Steam Deck card): written, **not booted yet**. That is the next step.
+- Right now the RP4 is in Android (LK fell back to slot a after the failed boot). To boot Linux: with the card in,
+  **restart Android first** (the Run script runner cannot see a card inserted after boot), then Settings > Run script >
+  `10-reboot-to-linux-once.sh`. Or adb -> `reboot bootloader` -> `fastboot set_active b` -> `fastboot reboot`
+  (never `fastboot boot`).
+- adb did not work tonight: no device enumerated on the laptop's USB-C; through the Anker hub its port 1 reported
+  over-current continuously (RP4 port likely stuck in host/source mode) and once took the laptop's USB-A port down
+  (revived by unbinding/rebinding `xhci-hcd.3.auto` in /sys/bus/platform/drivers/xhci-hcd). Restart Android to retry.
+- After the btrfs card boots: check `/` ro, the /etc overlay (var/lib/teknix/etc), /run/teknix-system, then the
+  pending hands-on tests (a game, speakers, power-key suspend/wake, dock).
+- **TekNix bug:** the image starts ES-DE, not Pegasus: `/etc/teknix/session.d/90-frontend.sh` exists only on the old
+  card, it is not in the teknix tree. Add it to the rp4pro board/handheld profile and rebuild.
+- `37-write-card.sh` here takes `IMAGE=` (committed with this entry). Writing a card: the desktop auto-mounts it
+  read-write right after the script ends; unmount before pulling it.
 
 ## 2026-12-20: the card runs TekNix now
 The device's userspace moved to TekNix (`../teknix`, roadmap step 2 in its docs/PLAN.md). From now on the system
