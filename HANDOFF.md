@@ -187,6 +187,10 @@ command in the live Hyprland session.
   Notes: notes/omarchy.md "Emulators".
 
 **Rules that bit us (read "Device facts and gotchas" too):**
+- Default boot (2026-12-25, teknix c.f. teknix-linux-default.timer): 2 min after each good Linux boot the slot
+  record goes back to "Linux once", so power-on boots Linux and a failed boot still falls back to Android. Reboot
+  to Android (TekNix Tools) sets Android until Android's 10-reboot-to-linux-once.sh. Avoid "Linux stay" (no
+  automatic way back). Wi-Fi: never rmmod/modprobe wlan_drv_gen4m_6893 (power-on then fails until a cold boot).
 - Never `fastboot boot`: LK panics and falls back to Android. Recover with Android Settings > Run script >
   10-reboot-to-linux-once.sh, then flash boot_b and `fastboot set_active b`.
 - Flashing boot_b needs the owner's OK each time.
