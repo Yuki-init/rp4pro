@@ -13,3 +13,35 @@ WIFI_RAM_CODE*
 aw87*_acf.bin
 # compiled helpers (built from build/tools/*.c)
 /build/tools/rp4-padmouse
+
+# Editors and IDEs
+.vscode/
+.idea/
+*.code-workspace
+.fleet/
+.zed/
+*.swp
+*.swo
+*~
+.#*
+\#*#
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# AI coding assistants
+.claude/
+CLAUDE.local.md
+.cursor/
+.cursorrules
+.aider*
+.continue/
+.codeium/
+.windsurf/
+.windsurfrules
+.copilot/
+.gemini/
+.codex/
+.roo/
+.cline/
+.clinerules
