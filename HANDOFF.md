@@ -224,6 +224,11 @@ with all 2321 games, kernel errors identical to the m5 list. Old pacman.conf: /r
 Build scripts, patches, gotchas: notes/fex-proton.md.
 
 ## Device facts and gotchas
+- **Never `gamescopectl screenshot`** on the RP4: gamescope segfaults in Valkyrie's `panvk_AllocateMemory` (2026-12-26,
+  twice) and handheld mode restarts. Ask the user what the screen shows instead.
+- gamescope external overlays (`GAMESCOPE_EXTERNAL_OVERLAY`, e.g. teknix-volume-osd): picked only on a focus change
+  (map/unmap), not on an opacity change, so map the window to show it and unmap it to hide; a mapped clear overlay
+  still forces composition every frame.
 - Upgrading the device: launcher entry "Update System (RP4)" (alarm, no password), or `systemctl start rp4-update`.
   rp4-update runs `OMARCHY_ALLOW_DIRECT_PACMAN=1 pacman -Syu` (Omarchy's hook refuses a plain -Syu and wants
   `omarchy update`, whose migrations and snapshots assume a stock Omarchy laptop), stops if IgnorePkg (gamescope,
