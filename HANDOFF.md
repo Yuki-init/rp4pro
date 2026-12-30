@@ -5,8 +5,9 @@ handheld = gamescope + console-style frontend; docked = Hyprland/Omarchy desktop
 output are priorities. Full plan: `OMARCHY-RP4PRO-PLAN.md`. Discord write-up: `WRITEUP-omarchy-discord.md`.
 
 ## 2026-12-30 evening: battery, 9 V charging and sleep (current state)
-boot_b is still m11. On the SD card three of its modules are newer and rp4pro-dualchg is added; the originals are in
-/var/lib/teknix/modules-saved. **A new image or card needs kernel m12, or these fixes are gone.**
+**boot_b = m12** (flashed 23:25, sha 697ffe67...) = m11 + the fixes below and `CONFIG_CHARGER_RP4PRO_DUALCHG=m`. Boots: Wi-Fi,
+handheld mode, sound, Bluetooth, Tailscale. **A new image or card needs m12 and its modules.** m11 is saved on the card
+(/var/lib/teknix/boot_b/boot_b-20261230-232508.img) and its modules are still there, with the same fixes.
 - Kernel branch `rp4-9v-charging` (on top of `rp4-gauge-start`, `rp4-m10`; not pushed): `e5a8f2b6c` gauge,
   `2a7708e7e` Wi-Fi wake-up, `4fd336196` and `731f377be` charging.
 - **Battery percentage:** the gauge starts from a voltage corrected for the current, and settles after 90 s. It still
@@ -18,8 +19,9 @@ boot_b is still m11. On the SD card three of its modules are newer and rp4pro-du
 - **Sleep:** Wi-Fi no longer wakes the device (module parameter `irq_wake=Y` brings it back). Plugging in a charger does
   (USB-C chip): it has to agree on the voltage. teknix-charging then puts it back to sleep.
 - In the first minute after a boot the sleep is lighter: the deep state is switched on about 60 s in.
-- **m12 = m11 + the setting above, not built yet.** `merge-20261213/box.sh bash /work/m12-run.sh` with
-  `rp4-9v-charging` checked out in `rp4build/linux`; config `project/build/kconfig-m12.config`.
+- Build: `merge-20261213/box.sh bash /work/m12-run.sh` with `rp4-9v-charging` checked out in `rp4build/linux`; config
+  `project/build/kconfig-m12.config`, output `work/out-m12/boot-linux-m12.img`. The first teknix-flash-boot try stopped
+  with "pending" again (UFS `link startup failed 1`, nothing written); the retry worked.
 - Laptop tests of the drivers: `tools/gauge-test`, `tools/charge-test`.
 
 ## 2026-12-30: kernel m11 in boot_b
@@ -185,7 +187,7 @@ command in the live Hyprland session.
    36-build-card-image.sh). Moving them into rp4build/out and the m5 stage files into rp4pro/build is still to do.
 3. Write and boot the scripted card image (see "Building the SD card from scripts").
 4. Push the kernel branch and rp4pro when the owner says so.
-5. Build and flash m12 (battery, 9 V charging, sleep).
+5. Put m12 in the next teknix image (battery, 9 V charging, sleep).
 6. Package `linux-omarchy-rp4pro`: our tree on Omarchy's aarch64 kernel (7.3.8-12 on 2026-12-12, so aim for 7.3.8, not
    7.3.6) with its patches and config.aarch64 plus an RP4 fragment (model: linux-omarchy-cix in omacom/omarchy-pkgs).
    Install to the SD card's /boot with an initramfs. Keep the display/GCE kexec fixes, the rp4,kexec-id carry-over and the
