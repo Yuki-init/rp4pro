@@ -4,7 +4,19 @@ Project: mainline Linux + Arch Linux ARM on a Retroid Pocket 4 Pro (MT6893 / Dim
 handheld = gamescope + console-style frontend; docked = Hyprland/Omarchy desktop. USB-C video and micro HDMI
 output are priorities. Full plan: `OMARCHY-RP4PRO-PLAN.md`. Discord write-up: `WRITEUP-omarchy-discord.md`.
 
-## 2026-12-25 night: writable system, kernel m9 (current state)
+## 2026-12-30: kernel m11 in boot_b (current state)
+m11 = m10 + policy routing, nftables and the xt modules iptables-nft needs, for Tailscale exit nodes and subnet routes.
+Same source (`rp4-m10` branch, 272901edc); only `merge-20261213/project/build/kconfig-m11.config` differs. Build:
+`merge-20261213/box.sh bash /work/m11-run.sh`, output `work/out-m11/boot-linux-m11.img` (sha 3acf9edb...).
+- Boots: Wi-Fi, GPU nodes, handheld mode, `ip rule`, iptables; no failed units.
+- Tailscale 1.106.6 on it: policy rules, table 52, subnet routes and its iptables rules (v4, v6, NAT) all load. teknix's
+  `teknix-tailscale-lan.service` (ip rule 5190) keeps connected networks ahead of an accepted subnet route that covers
+  them; without it the Wi-Fi address stopped answering. Not tested yet: exit node, use from another network, a reboot.
+- m10 saved at `work/out-m10/boot_b-saved-before-m11.img` and on the card in /var/lib/teknix/boot_b.
+- teknix-flash-boot's first try stopped with "pending" (UFS `link startup failed 1`, nothing written); a plain retry worked.
+- The battery gauge read 35% before the reboot and 2% after it, at a similar voltage, then climbed (gauge error).
+
+## 2026-12-25 night: writable system, kernel m9
 The read-only root went too far: the goal is now fewer writes to SD/UFS. teknix 40b9914: the btrfs system
 subvolume is writable (marker `usr/lib/teknix/writable-system`), no /etc overlay, pacman works on the device;
 journal 64M, synced every 5 min; `commit=60`; /tmp tmpfs (Arch default). See teknix docs/immutable.md (top note).
