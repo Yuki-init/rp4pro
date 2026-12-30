@@ -39,7 +39,7 @@ static void world(void)	/* one ms */
 	jiffies++;
 	if (w.online && w.nego_at && time_after_eq(jiffies, w.nego_at)) {
 		w.nego_at = 0;
-		if (!w.ignores) { w.src_mv = w.want_mv; w.negos++; }
+		if (!w.ignores) { w.src_mv = w.want_mv; w.negos++; if (dc_global) dc_kick_work(dc_global); }	/* TCPM announces it */
 	}
 	/* the chip's own 40 s watchdog */
 	if (w.sgm_on && jiffies - w.kicked > 40000) { w.sgm_on = false; w.reg09 |= 0x80; }
@@ -183,6 +183,18 @@ int main(int argc, char **argv)
 	plug(true, 3000); run_ms(60000); w.reg09 = 0x20; run_ms(12000); ok(!w.sgm_on && w.src_mv == 5000, "charge fault: off and 5 V");
 	start("(I2C dead)");
 	plug(true, 3000); run_ms(60000); w.sgm_i2c_dead = true; run_ms(60000); ok(!w.sgm_on, "chip's own watchdog switches it off"); ok(w.src_mv == 5000, "5 V");
+
+	start("replugged by hand: not an unstable charger");
+	for (int i = 0; i < 8; i++) { plug(true, 3000); run_ms(9000 + i * 4000); unplug(); run_ms(2300 + i * 2000); }
+	plug(true, 3000); run_ms(15000); ok(w.src_mv == 9000 && !dc_global->hv_falls_total, "eight short plug-ins: still 9 V");
+	unplug(); run_ms(500); pm(PM_SUSPEND_PREPARE); run_ms(100); pm(PM_POST_SUSPEND); run_ms(500); plug(true, 3000); run_ms(15000);
+	ok(w.src_mv == 9000 && !dc_global->hv_shorts, "unplugged just before a sleep: not counted");
+	start("unstable charger: the source drops out for 0.9 s");
+	for (int i = 0; i < 2; i++) { plug(true, 3000); run_ms(8000); ok(w.src_mv == 9000, "9 V at first"); unplug(); run_ms(900); }
+	plug(true, 3000); run_ms(15000); ok(w.src_mv == 5000 && dc_global->hv_block, "twice: 5 V");
+	start("unstable charger: 9 V turns into 5 V, still connected");
+	for (int i = 0; i < 2; i++) { plug(true, 3000); run_ms(8000); w.src_mv = 5000; dc_kick_work(dc_global); run_ms(1000); }
+	run_ms(15000); ok(w.src_mv == 5000 && dc_global->hv_block, "twice: 5 V");
 
 	start("other sources");
 	plug(false, 3000); run_ms(60000); ok(w.src_mv == 5000 && BULK, "5 V 3 A: both chips");
