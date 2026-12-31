@@ -8,7 +8,7 @@ output are priorities. Full plan: `OMARCHY-RP4PRO-PLAN.md`. Discord write-up: `W
 **boot_b = m12** (flashed 23:25, sha 697ffe67...) = m11 + the fixes below and `CONFIG_CHARGER_RP4PRO_DUALCHG=m`. Boots: Wi-Fi,
 handheld mode, sound, Bluetooth, Tailscale. **A new image or card needs m12 and its modules.** m11 is saved on the card
 (/var/lib/teknix/boot_b/boot_b-20261230-232508.img) and its modules are still there, with the same fixes.
-- Kernel branch `rp4-9v-charging` (on top of `rp4-gauge-start`, `rp4-m10`; not pushed): `e5a8f2b6c` gauge,
+- Kernel branch `rp4-9v-charging` (on top of `rp4-gauge-start`, `rp4-m10`; on the fork): `e5a8f2b6c` gauge,
   `2a7708e7e` Wi-Fi wake-up, `4fd336196` and `731f377be` charging.
 - **Battery percentage:** the gauge starts from a voltage corrected for the current, and settles after 90 s. It still
   estimates anew at each boot: a few points of difference are normal (62 % before a restart, 56 % after).
