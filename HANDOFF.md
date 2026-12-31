@@ -1,10 +1,42 @@
-# RP4 Pro Linux: handoff (updated 2026-12-25)
+# RP4 Pro Linux: handoff (updated 2026-12-30)
 
 Project: mainline Linux + Arch Linux ARM on a Retroid Pocket 4 Pro (MT6893 / Dimensity 1100). Two modes planned:
 handheld = gamescope + console-style frontend; docked = Hyprland/Omarchy desktop. USB-C video and micro HDMI
 output are priorities. Full plan: `OMARCHY-RP4PRO-PLAN.md`. Discord write-up: `WRITEUP-omarchy-discord.md`.
 
-## 2026-12-25 night: writable system, kernel m9 (current state)
+## 2026-12-30 evening: battery, 9 V charging and sleep (current state)
+**boot_b = m12** (flashed 23:25, sha 697ffe67...) = m11 + the fixes below and `CONFIG_CHARGER_RP4PRO_DUALCHG=m`. Boots: Wi-Fi,
+handheld mode, sound, Bluetooth, Tailscale. **A new image or card needs m12 and its modules.** m11 is saved on the card
+(/var/lib/teknix/boot_b/boot_b-20261230-232508.img) and its modules are still there, with the same fixes.
+- Kernel branch `rp4-9v-charging` (on top of `rp4-gauge-start`, `rp4-m10`; not pushed): `e5a8f2b6c` gauge,
+  `2a7708e7e` Wi-Fi wake-up, `4fd336196` and `731f377be` charging.
+- **Battery percentage:** the gauge starts from a voltage corrected for the current, and settles after 90 s. It still
+  estimates anew at each boot: a few points of difference are normal (62 % before a restart, 56 % after).
+- **9 V charging:** `rp4pro-dualchg` (`CONFIG_CHARGER_RP4PRO_DUALCHG=m`). Into the battery: 1.17 A at 5 V before, 1.56 A
+  at 9 V with the MT6360, 2.10 A with the SGM41513 too (starts below 4.0 V, off at 4.10 V). State:
+  `/sys/bus/platform/devices/dual-charger/state`; `hv_reason` says why it is at 5 V. Switches: module parameters
+  `pd_9v` and `enable`. It goes to 5 V for a sleep. Not tested: a full charge, chargers other than the Framework one.
+- **Sleep:** Wi-Fi no longer wakes the device (module parameter `irq_wake=Y` brings it back). Plugging in a charger does
+  (USB-C chip): it has to agree on the voltage. teknix-charging then puts it back to sleep.
+- In the first minute after a boot the sleep is lighter: the deep state is switched on about 60 s in.
+- Build: `merge-20261213/box.sh bash /work/m12-run.sh` with `rp4-9v-charging` checked out in `rp4build/linux`; config
+  `project/build/kconfig-m12.config`, output `work/out-m12/boot-linux-m12.img`. The first teknix-flash-boot try stopped
+  with "pending" again (UFS `link startup failed 1`, nothing written); the retry worked.
+- Laptop tests of the drivers: `tools/gauge-test`, `tools/charge-test`.
+
+## 2026-12-30: kernel m11 in boot_b
+m11 = m10 + policy routing, nftables and the xt modules iptables-nft needs, for Tailscale exit nodes and subnet routes.
+Same source (`rp4-m10` branch, 272901edc); only `merge-20261213/project/build/kconfig-m11.config` differs. Build:
+`merge-20261213/box.sh bash /work/m11-run.sh`, output `work/out-m11/boot-linux-m11.img` (sha 3acf9edb...).
+- Boots: Wi-Fi, GPU nodes, handheld mode, `ip rule`, iptables; no failed units.
+- Tailscale 1.106.6 on it: policy rules, table 52, subnet routes and its iptables rules (v4, v6, NAT) all load. teknix's
+  `teknix-tailscale-lan.service` (ip rule 5190) keeps connected networks ahead of an accepted subnet route that covers
+  them; without it the Wi-Fi address stopped answering. Not tested yet: exit node, use from another network, a reboot.
+- m10 saved at `work/out-m10/boot_b-saved-before-m11.img` and on the card in /var/lib/teknix/boot_b.
+- teknix-flash-boot's first try stopped with "pending" (UFS `link startup failed 1`, nothing written); a plain retry worked.
+- The battery gauge read 35% before the reboot and 2% after it, at a similar voltage, then climbed (gauge error; fixed that evening).
+
+## 2026-12-25 night: writable system, kernel m9
 The read-only root went too far: the goal is now fewer writes to SD/UFS. teknix 40b9914: the btrfs system
 subvolume is writable (marker `usr/lib/teknix/writable-system`), no /etc overlay, pacman works on the device;
 journal 64M, synced every 5 min; `commit=60`; /tmp tmpfs (Arch default). See teknix docs/immutable.md (top note).
@@ -135,11 +167,7 @@ command in the live Hyprland session.
   Installed live on the card and part of the scripted card image. Details: notes/power-key-suspend.md.
 - **Not tested on m4:** speakers, gamepad in a long session, micro-HDMI, USB-C dock, USB-C DP audio, Wi-Fi/Bluetooth
   connections, the Wii games, any game speedup from the new Valkyrie.
-- **Battery estimate is wrong** (the battery itself is fine). The MT6359 fuel gauge driver IS in our kernel. It sets its
-  starting charge from the voltage at boot: one boot drawing 2.5 A gave 0%, the next on external power gave 40%. Look at
-  the "boot OCV" anchor in drivers/power/supply/rp4pro_battery.c.
-- **PD charging:** the 9 V code is in our kernel but `CONFIG_CHARGER_RP4PRO_DUALCHG` is off, and without it the port stays at
-  5 V. Probably the cause. Try it in a separate build, since it changes charging.
+- Battery estimate and PD charging: solved 2026-12-30, see the top.
 - **USB NCM stalls** on bulk transfers (~74 MB). Workaround that worked: 24 MB pieces, one ssh connection each, hash check.
 - 47 of the 375 MAME games do not load; another core does not help, the zips are incomplete or unknown:
   - 18 of them work from `cps2/` with FinalBurn Neo (1944 19xx batcir cybots dimahoo ecofghtr gigawing megaman2 mmatrix mvsc
@@ -159,7 +187,7 @@ command in the live Hyprland session.
    36-build-card-image.sh). Moving them into rp4build/out and the m5 stage files into rp4pro/build is still to do.
 3. Write and boot the scripted card image (see "Building the SD card from scripts").
 4. Push the kernel branch and rp4pro when the owner says so.
-5. Battery anchor, then the PD build.
+5. Put m12 in the next teknix image (battery, 9 V charging, sleep).
 6. Package `linux-omarchy-rp4pro`: our tree on Omarchy's aarch64 kernel (7.3.8-12 on 2026-12-12, so aim for 7.3.8, not
    7.3.6) with its patches and config.aarch64 plus an RP4 fragment (model: linux-omarchy-cix in omacom/omarchy-pkgs).
    Install to the SD card's /boot with an initramfs. Keep the display/GCE kexec fixes, the rp4,kexec-id carry-over and the
@@ -303,7 +331,7 @@ Update: boot_b = boot-linux-m3.img bfc02679 (m3 + USB-C fixes; previous m3 kept 
 mode (hub, Ethernet, card reader, keyboard) and full-screen DP video at 1080p WORK. Auto docked mode now also
 follows USB-C DP (rp4-usbc.service = `rp4-hdmi usbc`, DRM uevents on DP-1). The "userspace hang" was
 agetty on ttyGS0 holding the /dev/console flock (fixed: getty disabled), see notes/m3-usbc-dp.md.
-Direct USB-C monitor works at 2560x1440@60 (boot_b = 133eda7c). Still open: PD charging/passthrough.
+Direct USB-C monitor works at 2560x1440@60 (boot_b = 133eda7c). Still open: PD passthrough.
 
 ## Desktop = Omarchy (2026-12-11)
 Desktop mode is the real Omarchy, installed selectively from its aarch64 repo: Quickshell shell, Tokyo Night theme,
@@ -313,5 +341,5 @@ notes/omarchy.md.
 
 ## Sound card fixed (2026-12-11 evening)
 The speaker amps' bus (i2c7) now runs at 100 kHz instead of 400 kHz (kernel 2186f815, build #16); both speakers play.
-Open: the Linux battery estimate reads far too low. Details: notes/m3-audio.md.
+Details: notes/m3-audio.md.
 Backlight off with the panel disabled: kernel 4b8664c3d (build #15, running). Not yet confirmed with the monitor.
